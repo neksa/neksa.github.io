@@ -169,12 +169,16 @@ function pageShell({
 }
 
 function renderPaperRow(paper) {
-  const doiUrl = `https://doi.org/${paper.doi}`;
+  const linkHtml = paper.doi
+    ? `<a class="doi-link" href="${escapeHtml(`https://doi.org/${paper.doi}`)}" target="_blank" rel="noopener noreferrer">doi:${escapeHtml(paper.doi)}</a>`
+    : paper.url
+      ? `<a class="doi-link" href="${escapeHtml(paper.url)}" target="_blank" rel="noopener noreferrer">Link &rarr;</a>`
+      : "";
   return `<li class="paper-row">
     <h3 class="paper-title">${escapeHtml(paper.title)}</h3>
     <p class="paper-authors">${escapeHtml(paper.authors)} (${paper.year}). <span class="paper-venue">${escapeHtml(paper.venue)}</span>.</p>
     <p class="paper-takeaway">${escapeHtml(paper.takeaway)}</p>
-    <a class="doi-link" href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener noreferrer">doi:${escapeHtml(paper.doi)}</a>
+    ${linkHtml}
   </li>`;
 }
 
@@ -235,10 +239,22 @@ function buildHomePage(profile, research, posts, projectsData) {
   const expRows = profile.affiliations
     .map(
       (a) => `<li class="exp-row">
-        <div class="exp-sector">${escapeHtml(a.sector)}</div>
+        <div class="exp-sector">${escapeHtml(a.sector)}<div class="exp-period">${escapeHtml(a.period || "")}</div></div>
         <div>
           <div class="exp-org">${escapeHtml(a.org)} <span class="exp-role">&middot; ${escapeHtml(a.role)}</span></div>
           <p class="exp-focus">${escapeHtml(a.focus)}</p>
+        </div>
+      </li>`
+    )
+    .join("");
+
+  const eduRows = (profile.education || [])
+    .map(
+      (e) => `<li class="exp-row">
+        <div class="exp-sector">${escapeHtml(e.year)}</div>
+        <div>
+          <div class="exp-org">${escapeHtml(e.degree)} <span class="exp-role">&middot; ${escapeHtml(e.institution)}</span></div>
+          <p class="exp-focus">${escapeHtml(e.focus)}</p>
         </div>
       </li>`
     )
@@ -261,9 +277,9 @@ function buildHomePage(profile, research, posts, projectsData) {
   const postRows = posts.map((post) => renderPostRow(post, "./")).join("");
 
   const featuredIds = [
+    "pinder-plinder",
     "domario",
     "cofold-review",
-    "reproducible-research-guidelines",
     "openfda-faers",
     "pseudo-optical-nn"
   ];
@@ -285,9 +301,16 @@ function buildHomePage(profile, research, posts, projectsData) {
 
       <section class="section">
         <div class="section-head">
-          <h2>Background</h2>
+          <h2>Experience</h2>
         </div>
         <ul class="exp-list">${expRows}</ul>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Education</h2>
+        </div>
+        <ul class="exp-list">${eduRows}</ul>
       </section>
 
       <section class="section">

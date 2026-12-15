@@ -43,26 +43,34 @@
       <header class="page-intro">
         <p class="kicker">Projects &amp; tools</p>
         <h1>Software, educational resources, mini-games, and earlier work</h1>
-        <p>Open-source bioinformatics tools, reproducible data pipelines, educational references, interactive experiments, and earlier student hardware and architecture builds.</p>
+        <p>Open benchmarks, bioinformatics tools, reproducible pipelines, educational courses and reviews, interactive games, and earlier student and open-source projects.</p>
       </header>
       <div class="filter-bar" data-filter-bar="projects" role="group" aria-label="Filter projects by category">
-        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (11)</button><button type="button" class="filter-btn" data-filter="Mini-Game" aria-pressed="false">Mini-Game</button><button type="button" class="filter-btn" data-filter="Educational Resource" aria-pressed="false">Educational Resource</button><button type="button" class="filter-btn" data-filter="Open Pipeline" aria-pressed="false">Open Pipeline</button><button type="button" class="filter-btn" data-filter="Open Model" aria-pressed="false">Open Model</button><button type="button" class="filter-btn" data-filter="Bioinformatics Tool" aria-pressed="false">Bioinformatics Tool</button><button type="button" class="filter-btn" data-filter="Student Project" aria-pressed="false">Student Project</button>
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (13)</button><button type="button" class="filter-btn" data-filter="Bioinformatics Tool" aria-pressed="false">Bioinformatics Tool</button><button type="button" class="filter-btn" data-filter="Mini-Game" aria-pressed="false">Mini-Game</button><button type="button" class="filter-btn" data-filter="Educational Resource" aria-pressed="false">Educational Resource</button><button type="button" class="filter-btn" data-filter="Open Pipeline" aria-pressed="false">Open Pipeline</button><button type="button" class="filter-btn" data-filter="Open Model" aria-pressed="false">Open Model</button><button type="button" class="filter-btn" data-filter="Student Project" aria-pressed="false">Student Project</button>
       </div>
-      <ul class="ruled-list"><li class="ruled-item" data-filter-group="projects" data-filter-tags="Mini-Game|TypeScript|Canvas|UniProt API">
+      <ul class="ruled-list"><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|Benchmarks|Structural ML|Python">
+    <div class="item-top">
+      <h3 class="item-title">PINDER &amp; PLINDER</h3>
+      <span class="item-meta">Bioinformatics Tool &middot; Open benchmarks</span>
+    </div>
+    <p class="item-desc">Co-led open benchmark datasets with MIT, NVIDIA, and the University of Basel establishing quality-control and interface-clustered evaluation standards for biomolecular docking across academia and industry.</p>
+    <ul class="item-bullets"><li>Separates holo, apo, and predicted structures with strict structural clustering to prevent homology leakage.</li><li>Widely adopted evaluation suites for deep-learning docking and co-folding models.</li></ul>
+    <div class="item-links"><a href="https://pinder.sh" target="_blank" rel="noopener noreferrer">pinder.sh &rarr;</a><a href="https://plinder.sh" target="_blank" rel="noopener noreferrer">plinder.sh &rarr;</a><a href="https://github.com/pinder-org/pinder" target="_blank" rel="noopener noreferrer">PINDER GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Mini-Game|TypeScript|Canvas|UniProt API">
     <div class="item-top">
       <h3 class="item-title">DOMARIO</h3>
       <span class="item-meta">Mini-Game &middot; Live web game</span>
     </div>
     <p class="item-desc">Generates playable platformer levels directly from live UniProt annotations. Domains form solid ground, helices let you climb, beta strands bounce, disorder crumbles, and transmembrane regions turn slippery.</p>
     <ul class="item-bullets"><li>Supports any human gene symbol via the UniProt REST API (try TP53, EGFR, or INS).</li><li>Includes offline TP53 demo mode, shareable gene URLs, and a global leaderboard.</li></ul>
-    <div class="item-links"><a href="https://neksa.github.io/domario/" target="_blank" rel="noopener noreferrer">Play DOMARIO &rarr;</a><a href="https://neksa.github.io/domario/?gene=EGFR" target="_blank" rel="noopener noreferrer">Try EGFR level &rarr;</a><a href="https://github.com/neksa/domario" target="_blank" rel="noopener noreferrer">Source on GitHub &rarr;</a></div>
+    <div class="item-links"><a href="https://neksa.github.io/domario/" target="_blank" rel="noopener noreferrer">Play DOMARIO &rarr;</a><a href="https://neksa.github.io/domario/?gene=EGFR" target="_blank" rel="noopener noreferrer">Try EGFR level &rarr;</a><a href="https://github.com/neksa/domario" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
   </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Educational Resource|Structural ML|Co-folding|Educational">
     <div class="item-top">
       <h3 class="item-title">Co-folding Models: An Explainable Review</h3>
       <span class="item-meta">Educational Resource &middot; 23-chapter review</span>
     </div>
     <p class="item-desc">Explains AlphaFold2/3, Chai, Boltz, BoltzGen, Protenix, Pearl, IsoDDE, and ESMFold2 without assuming prior structural biology vocabulary. Covers modalities, conditioning, templates, training regimes, compute cost, and affinity prediction.</p>
-    <ul class="item-bullets"><li>Written in modular HTML chapters with automated link checking and dark/light Mermaid architecture diagrams.</li><li>Separates shared architectural primitives from model-specific design choices.</li></ul>
+    <ul class="item-bullets"><li>Modular HTML chapters with automated link verification and dark/light Mermaid architecture diagrams.</li><li>Separates shared architectural primitives from model-specific design choices.</li></ul>
     <div class="item-links"><a href="https://github.com/neksa/cofold-review" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
   </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Educational Resource|Reproducibility|DVC|Provenance">
     <div class="item-top">
@@ -72,6 +80,14 @@
     <p class="item-desc">Defines concrete engineering practices for computational biology, ML, and agentic research. Distinguishes artifact restoration, deterministic recomputation, stochastic repetition, and independent scientific replication.</p>
     <ul class="item-bullets"><li>Covers Git + DVC data versioning, content hashes, adoption checklists, and asynchronous compute design.</li><li>Separates established principles from documented tool behavior and proposed workflows.</li></ul>
     <div class="item-links"><a href="https://github.com/neksa/reproducible-research-guidelines" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Educational Resource|Teaching|Python|NIH / FAES">
+    <div class="item-top">
+      <h3 class="item-title">Applied Machine Learning in Python (FAES / NIH)</h3>
+      <span class="item-meta">Educational Resource &middot; Graduate course (2016–2019)</span>
+    </div>
+    <p class="item-desc">Designed and taught an applied machine learning and deep learning course in Python at the Foundation for Advanced Education in the Sciences (FAES) Graduate School at the NIH.</p>
+    <ul class="item-bullets"><li>Created hands-on Python exercises tailored for bench biologists and non-computational researchers.</li><li>Emphasized evaluation discipline, overfitting traps, and practical ML best practices.</li></ul>
+    
   </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Open Pipeline|DVC|Pharmacovigilance|Quarto">
     <div class="item-top">
       <h3 class="item-title">OpenFDA FAERS Reproducible Pipeline</h3>
@@ -88,14 +104,6 @@
     <p class="item-desc">Tests whether one shared equivariant flow-matching trunk can operate across chain, residue, and atom scales. Unifies folding, inverse folding, de novo design, and docking through observation masks.</p>
     <ul class="item-bullets"><li>Trains overnight on Apple Silicon (M1 Max) and scales unchanged to GPU clusters.</li><li>Uses biological assemblies and 30% sequence-identity cluster splits with auditable split rules.</li></ul>
     <div class="item-links"><a href="https://github.com/neksa/mole" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
-  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|PPI Docking|Benchmark|Python">
-    <div class="item-top">
-      <h3 class="item-title">PINDER</h3>
-      <span class="item-meta">Bioinformatics Tool &middot; Benchmark &amp; Python package</span>
-    </div>
-    <p class="item-desc">Provides a large-scale annotated dataset and evaluation framework for deep-learning protein-protein docking models. Applies structural interface clustering across holo, apo, and predicted structures.</p>
-    <ul class="item-bullets"><li>Solves homology leakage that inflated scores on earlier protein docking benchmarks.</li><li>Co-developed with collaborators at VantAI and academic partners.</li></ul>
-    <div class="item-links"><a href="https://github.com/pinder-org/pinder" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a><a href="https://doi.org/10.1101/2024.07.17.603980" target="_blank" rel="noopener noreferrer">Preprint (DOI) &rarr;</a></div>
   </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|Python|Cancer Genomics|NCBI">
     <div class="item-top">
       <h3 class="item-title">MutaGene</h3>
@@ -110,7 +118,7 @@
       <span class="item-meta">Bioinformatics Tool &middot; Web server</span>
     </div>
     <p class="item-desc">Calculates binding free-energy changes upon missense mutations in protein complexes using molecular mechanics, structural modeling, and statistical features.</p>
-    <ul class="item-bullets"><li>Supports both single-site and multi-site mutation modeling for disease variant interpretation.</li><li>Developed during research at NCBI / NIH with collaborating groups.</li></ul>
+    <ul class="item-bullets"><li>Supports single-site and multi-site mutation modeling for disease variant interpretation.</li><li>Developed during research at NCBI / NIH with collaborating groups.</li></ul>
     <div class="item-links"><a href="https://mutabind.org/v2" target="_blank" rel="noopener noreferrer">MutaBind2 Server &rarr;</a><a href="https://doi.org/10.1016/j.isci.2020.100939" target="_blank" rel="noopener noreferrer">Paper (iScience) &rarr;</a></div>
   </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|R|Epigenetics|SNPs">
     <div class="item-top">
@@ -128,13 +136,21 @@
     <p class="item-desc">Maps allosteric signaling pathways and binding-leverage sites from static protein coordinates by analyzing thermodynamic changes in internal protein dynamics.</p>
     <ul class="item-bullets"><li>Shows how ligand binding regulates distant functional sites without requiring visible hinge movements.</li><li>Published in Nucleic Acids Research (2013).</li></ul>
     <div class="item-links"><a href="https://doi.org/10.1093/nar/gkt460" target="_blank" rel="noopener noreferrer">Paper (NAR 2013) &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Student Project|Cheminformatics|Open Source|GSoC">
+    <div class="item-top">
+      <h3 class="item-title">Strigi Cheminformatics &amp; Biology Search Plugin</h3>
+      <span class="item-meta">Student Project &middot; Google Summer of Code (2007)</span>
+    </div>
+    <p class="item-desc">Added chemistry and biology file-format support to the Strigi desktop search engine during Google Summer of Code 2007, mapping structured domain fields and identifiers to ontology-aligned tags.</p>
+    <ul class="item-bullets"><li>Enabled domain-aware metadata extraction and retrieval across scientific file formats.</li><li>Awarded Google Summer of Code Scholarship.</li></ul>
+    
   </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Student Project|Parallel Computing|Neural Architecture|Student Project">
     <div class="item-top">
       <h3 class="item-title">Parallel Computer for a Pseudo-Optical Neural Network Architecture</h3>
-      <span class="item-meta">Student Project &middot; Earlier work</span>
+      <span class="item-meta">Student Project &middot; MS Computer Science (2004)</span>
     </div>
-    <p class="item-desc">An earlier student project investigating how a parallel computer architecture can execute a pseudo-optical neural network model, reflecting a long-standing interest in unconventional computing architectures and neural computation well before modern deep learning.</p>
-    <ul class="item-bullets"><li>Explored parallel processing layouts tailored to optical-style signal propagation and weighted summation.</li><li>Early foundation in systems thinking, parallelism, and neural architectures.</li></ul>
+    <p class="item-desc">Student project during the MS in Computer Science (Parallel Computing and Machine Learning, State University of Moldova) exploring how a parallel computer architecture can execute a pseudo-optical neural network.</p>
+    <ul class="item-bullets"><li>Investigated parallel execution layouts matched to optical-style signal propagation and weighted summation.</li><li>Early hands-on foundation in parallel systems and neural computation.</li></ul>
     
   </li></ul>
     </div>
@@ -142,9 +158,9 @@
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Alexander Goncearenco</div>
+      <div>Alexander Goncearenco, PhD</div>
       <div class="footer-links">
-        <a href="https://scholar.google.com/citations?user=ymDYZ3kAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=ymDYZ3kAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
         <a href="../rss.xml">RSS</a>
       </div>
     </div>

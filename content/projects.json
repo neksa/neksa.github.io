@@ -1,6 +1,24 @@
 {
-  "intro": "Open-source bioinformatics tools, reproducible data pipelines, educational references, interactive experiments, and earlier student hardware and architecture builds.",
+  "intro": "Open benchmarks, bioinformatics tools, reproducible pipelines, educational courses and reviews, interactive games, and earlier student and open-source projects.",
   "projects": [
+    {
+      "id": "pinder-plinder",
+      "name": "PINDER & PLINDER",
+      "category": "Bioinformatics Tool",
+      "status": "Open benchmarks",
+      "tagline": "Leakage-resistant protein-protein and protein-ligand interaction datasets and evaluation resources.",
+      "description": "Co-led open benchmark datasets with MIT, NVIDIA, and the University of Basel establishing quality-control and interface-clustered evaluation standards for biomolecular docking across academia and industry.",
+      "highlights": [
+        "Separates holo, apo, and predicted structures with strict structural clustering to prevent homology leakage.",
+        "Widely adopted evaluation suites for deep-learning docking and co-folding models."
+      ],
+      "links": [
+        { "label": "pinder.sh", "url": "https://pinder.sh", "primary": true },
+        { "label": "plinder.sh", "url": "https://plinder.sh" },
+        { "label": "PINDER GitHub", "url": "https://github.com/pinder-org/pinder" }
+      ],
+      "tags": ["Benchmarks", "Structural ML", "Python"]
+    },
     {
       "id": "domario",
       "name": "DOMARIO",
@@ -15,7 +33,7 @@
       "links": [
         { "label": "Play DOMARIO", "url": "https://neksa.github.io/domario/", "primary": true },
         { "label": "Try EGFR level", "url": "https://neksa.github.io/domario/?gene=EGFR" },
-        { "label": "Source on GitHub", "url": "https://github.com/neksa/domario" }
+        { "label": "GitHub", "url": "https://github.com/neksa/domario" }
       ],
       "tags": ["TypeScript", "Canvas", "UniProt API"]
     },
@@ -27,7 +45,7 @@
       "tagline": "An accessible guide to biomolecular co-folding models for ML and applied-math readers.",
       "description": "Explains AlphaFold2/3, Chai, Boltz, BoltzGen, Protenix, Pearl, IsoDDE, and ESMFold2 without assuming prior structural biology vocabulary. Covers modalities, conditioning, templates, training regimes, compute cost, and affinity prediction.",
       "highlights": [
-        "Written in modular HTML chapters with automated link checking and dark/light Mermaid architecture diagrams.",
+        "Modular HTML chapters with automated link verification and dark/light Mermaid architecture diagrams.",
         "Separates shared architectural primitives from model-specific design choices."
       ],
       "links": [
@@ -50,6 +68,20 @@
         { "label": "GitHub", "url": "https://github.com/neksa/reproducible-research-guidelines", "primary": true }
       ],
       "tags": ["Reproducibility", "DVC", "Provenance"]
+    },
+    {
+      "id": "faes-ml-course",
+      "name": "Applied Machine Learning in Python (FAES / NIH)",
+      "category": "Educational Resource",
+      "status": "Graduate course (2016–2019)",
+      "tagline": "Applied machine and deep learning curriculum built and taught for NIH biomedical scientists.",
+      "description": "Designed and taught an applied machine learning and deep learning course in Python at the Foundation for Advanced Education in the Sciences (FAES) Graduate School at the NIH.",
+      "highlights": [
+        "Created hands-on Python exercises tailored for bench biologists and non-computational researchers.",
+        "Emphasized evaluation discipline, overfitting traps, and practical ML best practices."
+      ],
+      "links": [],
+      "tags": ["Teaching", "Python", "NIH / FAES"]
     },
     {
       "id": "openfda-faers",
@@ -85,23 +117,6 @@
       "tags": ["PyTorch", "Flow Matching", "SO(3)"]
     },
     {
-      "id": "pinder",
-      "name": "PINDER",
-      "category": "Bioinformatics Tool",
-      "status": "Benchmark & Python package",
-      "tagline": "Protein Interaction Dataset and Evaluation Resource for leakage-free docking.",
-      "description": "Provides a large-scale annotated dataset and evaluation framework for deep-learning protein-protein docking models. Applies structural interface clustering across holo, apo, and predicted structures.",
-      "highlights": [
-        "Solves homology leakage that inflated scores on earlier protein docking benchmarks.",
-        "Co-developed with collaborators at VantAI and academic partners."
-      ],
-      "links": [
-        { "label": "GitHub", "url": "https://github.com/pinder-org/pinder", "primary": true },
-        { "label": "Preprint (DOI)", "url": "https://doi.org/10.1101/2024.07.17.603980" }
-      ],
-      "tags": ["PPI Docking", "Benchmark", "Python"]
-    },
-    {
       "id": "mutagene",
       "name": "MutaGene",
       "category": "Bioinformatics Tool",
@@ -127,7 +142,7 @@
       "tagline": "Predicting how single and multiple mutations alter protein-protein binding affinity.",
       "description": "Calculates binding free-energy changes upon missense mutations in protein complexes using molecular mechanics, structural modeling, and statistical features.",
       "highlights": [
-        "Supports both single-site and multi-site mutation modeling for disease variant interpretation.",
+        "Supports single-site and multi-site mutation modeling for disease variant interpretation.",
         "Developed during research at NCBI / NIH with collaborating groups."
       ],
       "links": [
@@ -170,15 +185,29 @@
       "tags": ["Allostery", "Biophysics", "3D Structure"]
     },
     {
+      "id": "strigi-gsoc",
+      "name": "Strigi Cheminformatics & Biology Search Plugin",
+      "category": "Student Project",
+      "status": "Google Summer of Code (2007)",
+      "tagline": "Chemistry and biology file-format indexing for desktop semantic search.",
+      "description": "Added chemistry and biology file-format support to the Strigi desktop search engine during Google Summer of Code 2007, mapping structured domain fields and identifiers to ontology-aligned tags.",
+      "highlights": [
+        "Enabled domain-aware metadata extraction and retrieval across scientific file formats.",
+        "Awarded Google Summer of Code Scholarship."
+      ],
+      "links": [],
+      "tags": ["Cheminformatics", "Open Source", "GSoC"]
+    },
+    {
       "id": "pseudo-optical-nn",
       "name": "Parallel Computer for a Pseudo-Optical Neural Network Architecture",
       "category": "Student Project",
-      "status": "Earlier work",
-      "tagline": "Student computing architecture project exploring parallel execution for pseudo-optical neural networks.",
-      "description": "An earlier student project investigating how a parallel computer architecture can execute a pseudo-optical neural network model, reflecting a long-standing interest in unconventional computing architectures and neural computation well before modern deep learning.",
+      "status": "MS Computer Science (2004)",
+      "tagline": "Parallel computing architecture designed to execute a pseudo-optical neural network model.",
+      "description": "Student project during the MS in Computer Science (Parallel Computing and Machine Learning, State University of Moldova) exploring how a parallel computer architecture can execute a pseudo-optical neural network.",
       "highlights": [
-        "Explored parallel processing layouts tailored to optical-style signal propagation and weighted summation.",
-        "Early foundation in systems thinking, parallelism, and neural architectures."
+        "Investigated parallel execution layouts matched to optical-style signal propagation and weighted summation.",
+        "Early hands-on foundation in parallel systems and neural computation."
       ],
       "links": [],
       "tags": ["Parallel Computing", "Neural Architecture", "Student Project"]
