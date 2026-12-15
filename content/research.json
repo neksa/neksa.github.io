@@ -142,12 +142,48 @@
       ]
     },
     {
-      "id": "evolution-biophysics",
-      "name": "Protein Evolution, Extreme Adaptation, Allostery & Biophysics",
-      "tag": "Evolution & Biophysics",
-      "summary": "Explaining how modern enzymes emerged from primordial peptide loops and how extreme environments, thermodynamic allostery, and nucleosome dynamics govern molecular function.",
+      "id": "extreme-adaptation",
+      "name": "Molecular Adaptation to Extreme Environments",
+      "tag": "Extreme Adaptation",
+      "summary": "Characterizing coupled physical adaptation across DNA, RNA, proteins, and protein-protein interactions, and how extreme selection collapses genomic codon entropy.",
       "highlights": [
-        "Molecular adaptation across DNA, RNA, proteins, and PPIs reveals severe dual nucleotide/amino-acid pressure and loss of codon entropy in extreme environments.",
+        "Maps coordinated thermophilic and lifestyle adaptation across four molecular levels: DNA, RNA, proteins, and protein-protein interfaces (PPIs).",
+        "Demonstrates loss of codon entropy in extreme environments caused by severe simultaneous selection pressure on both amino acid and DNA levels.",
+        "Shows how positive and negative design principles stabilize protein folds and macromolecular complexes under extreme temperatures."
+      ],
+      "papers": [
+        {
+          "title": "The fundamental tradeoff in genomes and proteomes of prokaryotes established by the genetic code, codon entropy, and physics of nucleic acids and proteins",
+          "authors": "Goncearenco, Berezovsky",
+          "venue": "Biology Direct",
+          "year": 2014,
+          "doi": "10.1186/s13062-014-0029-2",
+          "takeaway": "Shows that severe dual pressure on DNA and amino acids compresses synonymous codon entropy and creates a fundamental genome-proteome tradeoff."
+        },
+        {
+          "title": "Molecular mechanisms of adaptation emerging from the physics and evolution of nucleic acids and proteins",
+          "authors": "Goncearenco, Ma, Berezovsky",
+          "venue": "Nucleic Acids Research",
+          "year": 2014,
+          "doi": "10.1093/nar/gkt1336",
+          "takeaway": "Dissects coupled adaptive mechanisms across DNA, RNA, and protein compositions driven by nucleic acid and protein physics."
+        },
+        {
+          "title": "Thermophilic Adaptation of Protein Complexes Inferred from Proteomic Homology Modeling",
+          "authors": "Ma, Goncearenco, Berezovsky",
+          "venue": "Structure",
+          "year": 2010,
+          "doi": "10.1016/j.str.2010.04.004",
+          "takeaway": "Extends thermophilic adaptation to the PPI level, identifying positive and negative design shifts across protein complex interfaces."
+        }
+      ]
+    },
+    {
+      "id": "evolution-biophysics",
+      "name": "Protein Evolution, Allostery & Chromatin Biophysics",
+      "tag": "Evolution & Biophysics",
+      "summary": "Explaining how modern enzymes emerged from primordial peptide loops and how thermodynamic allostery and nucleosome dynamics govern molecular function.",
+      "highlights": [
         "Elementary Functional Loops show how modern enzymes assembled from short ~25 to 30 amino acid units binding ATP and metal ions.",
         "Thermodynamic allostery methods demonstrate remote regulation through internal vibrational entropy without large mechanical hinges.",
         "Microsecond molecular dynamics simulations reveal how histone tail shifts and DNA wrapping govern chromatin accessibility."
@@ -176,22 +212,6 @@
           "year": 2016,
           "doi": "10.1093/nar/gkv1124",
           "takeaway": "Catalogs conserved sequence-structure motifs underlying specific protein-nucleotide recognition."
-        },
-        {
-          "title": "The fundamental tradeoff in genomes and proteomes of prokaryotes established by the genetic code, codon entropy, and physics of nucleic acids and proteins",
-          "authors": "Goncearenco, Berezovsky",
-          "venue": "Biology Direct",
-          "year": 2014,
-          "doi": "10.1186/s13062-014-0029-2",
-          "takeaway": "Shows how extreme environmental pressure on both DNA and amino acids compresses codon entropy and drives a genome-proteome tradeoff."
-        },
-        {
-          "title": "Molecular mechanisms of adaptation emerging from the physics and evolution of nucleic acids and proteins",
-          "authors": "Goncearenco, Ma, Berezovsky",
-          "venue": "Nucleic Acids Research",
-          "year": 2014,
-          "doi": "10.1093/nar/gkt1336",
-          "takeaway": "Characterizes coupled molecular adaptation mechanisms across DNA, RNA, proteins, and protein-protein interactions."
         },
         {
           "title": "Coverage of protein domain families with structural protein-protein interactions: current progress and future trends",
