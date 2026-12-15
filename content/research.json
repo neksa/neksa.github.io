@@ -1,0 +1,167 @@
+{
+  "intro": "My research bridges physical protein modeling and large-scale data science across four areas. See Google Scholar for the complete publication record.",
+  "areas": [
+    {
+      "id": "drug-discovery-ai",
+      "name": "AI-Driven Drug Discovery & Induced Proximity",
+      "tag": "Drug Discovery & AI",
+      "summary": "Applying generative deep learning and leakage-free structural benchmarks to design molecular glues, bifunctional degraders, and novel protein interactions.",
+      "highlights": [
+        "Develops deep-learning methods at VantAI / Proxima to engineer molecular glues and bifunctional degraders that recruit E3 ubiquitin ligases to disease targets.",
+        "Co-created PINDER to evaluate protein-protein docking models without structural homology leakage."
+      ],
+      "papers": [
+        {
+          "title": "PINDER: The protein interaction dataset and evaluation resource",
+          "authors": "Kovtun, Akdel, Goncearenco, Zhou, Holt, Baugher, Lin, Adeshina, et al.",
+          "venue": "bioRxiv",
+          "year": 2024,
+          "doi": "10.1101/2024.07.17.603980",
+          "takeaway": "Provides interface-clustered splits across holo, apo, and predicted protein complexes for fair protein-protein docking evaluation."
+        },
+        {
+          "title": "From sequence to function through structure: Deep learning for protein design",
+          "authors": "Ferruz, Heinzinger, Akdel, Goncearenco, Naef, Dallago",
+          "venue": "Computational and Structural Biotechnology Journal",
+          "year": 2023,
+          "doi": "10.1016/j.csbj.2022.11.014",
+          "takeaway": "Reviews differentiable deep-learning architectures linking protein sequence, three-dimensional structure, and engineered function."
+        }
+      ]
+    },
+    {
+      "id": "software-benchmarks",
+      "name": "Open-Source Software & Community Benchmarks",
+      "tag": "Tools & Benchmarks",
+      "summary": "Building accessible web servers, bioinformatics packages, and standardized datasets used across structural biology and genomics.",
+      "highlights": [
+        "MutaBind and MutaBind2 predict how single and multiple mutations shift protein-protein binding affinity.",
+        "SPACER brings statistical-mechanical modeling of allosteric communication to static 3D protein structures.",
+        "MethylToSNP extracts SNP genotypes directly from Illumina DNA methylation arrays without separate sequencing data."
+      ],
+      "papers": [
+        {
+          "title": "MutaBind2: Predicting the Impacts of Single and Multiple Mutations on Protein-Protein Interactions",
+          "authors": "Zhang, Chen, Lu, Zhao, Valdes-Alvarez, Goncearenco, Panchenko, Li",
+          "venue": "iScience",
+          "year": 2020,
+          "doi": "10.1016/j.isci.2020.100939",
+          "takeaway": "Calculates binding affinity changes for single and multi-site variants using structural and energetic features."
+        },
+        {
+          "title": "MethylToSNP: identifying SNPs in Illumina DNA methylation array data",
+          "authors": "LaBarre, Goncearenco, Petrykowska, Jaratlerdsiri, Bornman, Hayes, Elnitski",
+          "venue": "Epigenetics & Chromatin",
+          "year": 2019,
+          "doi": "10.1186/s13072-019-0321-6",
+          "takeaway": "Detects underlying SNP genotypes directly from methylation array distributions without separate genotyping assays."
+        },
+        {
+          "title": "MutaBind estimates and interprets the effects of sequence variants on protein-protein interactions",
+          "authors": "Li, Simonetti, Goncearenco, Panchenko",
+          "venue": "Nucleic Acids Research",
+          "year": 2016,
+          "doi": "10.1093/nar/gkw374",
+          "takeaway": "Combines molecular mechanics, fast side-chain optimization, and statistical potentials to interpret disease variants at protein interfaces."
+        },
+        {
+          "title": "SPACER: server for predicting allosteric communication and effects of regulation",
+          "authors": "Goncearenco, Mitternacht, Yong, Eisenhaber, Eisenhaber, Berezovsky",
+          "venue": "Nucleic Acids Research",
+          "year": 2013,
+          "doi": "10.1093/nar/gkt460",
+          "takeaway": "Maps allosteric communication pathways and regulatory sites directly from static three-dimensional protein structures."
+        }
+      ]
+    },
+    {
+      "id": "evolution-biophysics",
+      "name": "Foundational Theories in Protein Evolution & Biophysics",
+      "tag": "Evolution & Biophysics",
+      "summary": "Explaining how modern enzymes emerged from primordial peptide loops and how thermodynamic allostery and nucleosome dynamics control biological function.",
+      "highlights": [
+        "Elementary Functional Loops show how modern enzymes assembled from short ~25 to 30 amino acid units binding ATP and metal ions.",
+        "Thermodynamic allostery methods demonstrate remote regulation through internal vibrational entropy and dynamics without large mechanical hinges.",
+        "Microsecond molecular dynamics simulations reveal how histone tail shifts and DNA wrapping govern chromatin accessibility."
+      ],
+      "papers": [
+        {
+          "title": "Simple yet functional phosphate-loop proteins",
+          "authors": "Romero Romero, Yang, Lin, Toth-Petroczy, Berezovsky, Goncearenco, et al.",
+          "venue": "PNAS",
+          "year": 2018,
+          "doi": "10.1073/pnas.1812400115",
+          "takeaway": "Validates minimal folded phosphate-binding proteins derived from ancestral P-loop structural motifs."
+        },
+        {
+          "title": "Coupling between histone conformations and DNA geometry in nucleosomes on a microsecond timescale",
+          "authors": "Shaytan, Armeev, Goncearenco, Zhurkin, Landsman, Panchenko",
+          "venue": "Journal of Molecular Biology",
+          "year": 2016,
+          "doi": "10.1016/j.jmb.2015.12.004",
+          "takeaway": "Reveals microsecond-scale coupling between histone tail conformations, core dynamics, and nucleosomal DNA geometry."
+        },
+        {
+          "title": "The fundamental tradeoff in genomes and proteomes of prokaryotes established by the genetic code, codon entropy, and physics of nucleic acids and proteins",
+          "authors": "Goncearenco, Berezovsky",
+          "venue": "Biology Direct",
+          "year": 2014,
+          "doi": "10.1186/s13062-014-0027-2",
+          "takeaway": "Explains genomic and proteomic composition constraints established by codon entropy and macromolecular physics."
+        },
+        {
+          "title": "Coverage of protein domain families with structural protein-protein interactions: current progress and future trends",
+          "authors": "Goncearenco, Shoemaker, Zhang, Sarychev, Panchenko",
+          "venue": "Progress in Biophysics and Molecular Biology",
+          "year": 2014,
+          "doi": "10.1016/j.pbiomolbio.2014.05.005",
+          "takeaway": "Catalogs structural database coverage of domain-family interfaces and estimates gaps for homology modeling."
+        },
+        {
+          "title": "Prototypes of elementary functional loops unravel evolutionary connections between protein functions",
+          "authors": "Goncearenco, Berezovsky",
+          "venue": "Bioinformatics",
+          "year": 2010,
+          "doi": "10.1093/bioinformatics/btq374",
+          "takeaway": "Identifies conserved elementary functional loop prototypes connecting distant enzyme superfamilies."
+        }
+      ]
+    },
+    {
+      "id": "cancer-genomics",
+      "name": "Cancer Genomics & Variant Interpretation",
+      "tag": "Cancer Genomics",
+      "summary": "Modeling local DNA sequence context and endogenous enzymatic signatures to separate true cancer driver mutations from passenger hotspots.",
+      "highlights": [
+        "Background mutability models calculate baseline mutation rates from local nucleotide context to identify positively selected drivers.",
+        "Maps distinct mutational footprints left by endogenous enzymes such as APOBEC and DNA polymerase eta across tumor types."
+      ],
+      "papers": [
+        {
+          "title": "Finding driver mutations in cancer: Elucidating the role of background mutational processes",
+          "authors": "Brown, Li, Goncearenco, Panchenko",
+          "venue": "PLOS Computational Biology",
+          "year": 2019,
+          "doi": "10.1371/journal.pcbi.1006981",
+          "takeaway": "Demonstrates that accounting for background mutational rates improves separation of cancer drivers from recurrent passenger variants."
+        },
+        {
+          "title": "DNA polymerase eta mutational signatures are found in a variety of different types of cancer",
+          "authors": "Rogozin, Goncearenco, Lada, De, Yurchenko, Nudelman, Panchenko, Cooper, Pavlov",
+          "venue": "Cell Cycle",
+          "year": 2018,
+          "doi": "10.1080/15384101.2017.1404208",
+          "takeaway": "Maps characteristic DNA polymerase eta mutational signatures across multiple human cancer types."
+        },
+        {
+          "title": "Exploring background mutational processes to decipher cancer genetic heterogeneity",
+          "authors": "Goncearenco, Rager, Li, Sang, Rogozin, Panchenko",
+          "venue": "Nucleic Acids Research",
+          "year": 2017,
+          "doi": "10.1093/nar/gkx367",
+          "takeaway": "Introduces MutaGene for analyzing mutational profiles, APOBEC and other signatures, and somatic mutability across cancers."
+        }
+      ]
+    }
+  ]
+}

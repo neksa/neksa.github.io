@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genomic privacy: federated datasets, Beacons, and re-identification risk | Alex Goncearenco</title>
+  <meta name="description" content="De-identified biomedical datasets and simple presence queries still leak personally identifiable information unless access systems enforce formal privacy boundaries.">
+  <meta property="og:title" content="Genomic privacy: federated datasets, Beacons, and re-identification risk | Alex Goncearenco">
+  <meta property="og:description" content="De-identified biomedical datasets and simple presence queries still leak personally identifiable information unless access systems enforce formal privacy boundaries.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../../rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span>Alex Goncearenco</span>
+      </a>
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../">Overview</a><a href="../../research/">Research</a><a href="../../writing/" aria-current="page">Writing</a><a href="../../projects/">Projects</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+    <div class="container article-layout">
+      <article class="prose">
+        <header class="article-header">
+          <div class="card-meta">
+            <span class="badge">Privacy</span>
+            <a class="meta-date" href="../">&larr; All writing</a>
+          </div>
+          <h1>Genomic privacy: federated datasets, Beacons, and re-identification risk</h1>
+          <p class="article-summary">De-identified biomedical datasets and simple presence queries still leak personally identifiable information unless access systems enforce formal privacy boundaries.</p>
+          <div class="article-meta">
+            <span>Alex Goncearenco</span>
+            <span>&middot;</span>
+            <time datetime="2026-11-12">Nov 12, 2026</time>
+            <span>&middot;</span>
+            <span>2 min read</span>
+          </div>
+          <div class="tag-row" style="margin-top:0.85rem;"><span class="tag">Privacy</span><span class="tag">Federated Data</span><span class="tag">Genomics</span></div>
+        </header>
+        <figure class="diagram-card"><svg viewBox="0 0 720 220" role="img" aria-label="Federated genomic privacy boundary and leakage risks">
+        <defs>
+          <marker id="arrow-pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <rect x="18" y="18" width="230" height="184" rx="10" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="133" y="40" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--muted)">INSTITUTIONAL BOUNDARY</text>
+
+        <rect x="38" y="54" width="190" height="38" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+        <text x="133" y="77" text-anchor="middle" font-size="12" fill="var(--ink)">Site A: Local Cohort + EHR</text>
+
+        <rect x="38" y="102" width="190" height="38" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+        <text x="133" y="125" text-anchor="middle" font-size="12" fill="var(--ink)">Site B: Local Cohort + EHR</text>
+
+        <rect x="38" y="150" width="190" height="38" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+        <text x="133" y="173" text-anchor="middle" font-size="12" fill="var(--ink)">Site C: Local Cohort + EHR</text>
+
+        <rect x="298" y="48" width="180" height="124" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="388" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Privacy Controls</text>
+        <text x="388" y="102" text-anchor="middle" font-size="11" fill="var(--muted)">Min cell-count suppression</text>
+        <text x="388" y="120" text-anchor="middle" font-size="11" fill="var(--muted)">Query auditing &amp; rate limits</text>
+        <text x="388" y="138" text-anchor="middle" font-size="11" fill="var(--muted)">Differential privacy noise</text>
+        <text x="388" y="156" text-anchor="middle" font-size="11" fill="var(--muted)">Schema harmonization</text>
+
+        <rect x="526" y="34" width="174" height="68" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="613" y="61" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Federated Outputs</text>
+        <text x="613" y="80" text-anchor="middle" font-size="10.5" fill="var(--muted)">Aggregates &amp; weights</text>
+
+        <rect x="526" y="122" width="174" height="68" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+        <text x="613" y="148" text-anchor="middle" font-size="12" font-weight="600" fill="var(--amber)">Residual Risks</text>
+        <text x="613" y="167" text-anchor="middle" font-size="10.5" fill="var(--muted)">Beacon membership &amp;</text>
+        <text x="613" y="181" text-anchor="middle" font-size="10.5" fill="var(--muted)">gradient memorization</text>
+
+        <line x1="248" y1="110" x2="295" y2="110" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-pv)"/>
+        <path d="M 478 90 L 502 90 L 502 68 L 523 68" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-pv)"/>
+        <path d="M 478 130 L 502 130 L 502 156 L 523 156" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      </svg><figcaption>Figure 1. Federated institutional boundaries keep raw genomes local, while query surfaces still require formal leakage defenses.</figcaption></figure>
+        <p>Removing names and birth dates does not anonymize genomic or clinical datasets. Rare genetic variants, longitudinal clinical codes, and auxiliary public records allow attackers to link individuals back to supposedly de-identified cohorts.</p>
+<h2 id="why-biological-data-is-inherently-identifying">Why biological data is inherently identifying</h2>
+<p>A human genome is a stable biometric identifier shared partially with biological relatives. Even small subsets of single-nucleotide variants can uniquely distinguish one person in a population.</p>
+<p>Clinical and multi-omic tables carry similar linkage risks:</p>
+<ul><li>Rare diagnosis combinations narrow candidate identities rapidly.</li><li>Timestamp sequences across hospital visits match public demographic events.</li><li>Quantitative expression, DNA methylation arrays (as shown by tools such as MethylToSNP), and proteomics profiles reveal underlying genotypes.</li></ul>
+<p>Treating personally identifiable information as a column-scrubbing checklist ignores how linkage attacks operate in practice.</p>
+<h2 id="the-beacon-lesson-minimal-answers-still-leak-membership">The Beacon lesson: minimal answers still leak membership</h2>
+<p>Genomic Beacons were designed to enable safe data discovery. A user asks whether a dataset contains an allele at a genomic position. The server replies only with yes or no.</p>
+<p>Even binary presence answers leak individual membership when a querier submits repeated queries for rare variants belonging to a known target. Positive hits on rare alleles quickly increase the probability that the target participated in the study.</p>
+<p>Because cohort membership often reveals disease status, membership inference directly exposes sensitive medical information. Rate limits, authentication, query auditing, and differential privacy noise reduce this leakage, though each defense trades off scientific utility.</p>
+<h2 id="federated-datasets-what-moves-and-what-stays">Federated datasets: what moves and what stays</h2>
+<p>Federated architectures keep patient-level records inside institutional boundaries. Instead of pooling raw genomes or medical records centrally, sites run local computations and exchange summary statistics or model gradients.</p>
+<p>Federation solves real governance and legal barriers, yet it does not eliminate privacy risk by itself:</p>
+<ul><li>Unprotected model gradients can leak training examples.</li><li>Small subgroup counts in federated tables expose rare individuals.</li><li>Harmonization errors across sites create subtle confounding that masquerades as biological signal.</li></ul>
+<p>Effective federated systems combine access control, minimum cell-count suppression, formal privacy budgets, and strict schema validation across sites.</p>
+<h2 id="designing-privacy-aware-biomedical-infrastructure">Designing privacy-aware biomedical infrastructure</h2>
+<p>Privacy engineering belongs in the data architecture from day one rather than in a compliance review before publication. Separate public reference assets from governed human cohorts. Audit every query surface, including summary APIs and trained model weights, for unintended memorization.</p>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <div><a href="../data-dependencies-ood-evaluation/">&larr; Model performance depends on data: measuring out-of-distribution generalization</a></div>
+          <div><a href="../reproducibility-data-versioning/">Data versioning, reproducibility, and verifiability in computational biology &rarr;</a></div>
+        </nav>
+      </article>
+      <aside class="toc" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul><li><a href="#why-biological-data-is-inherently-identifying">Why biological data is inherently identifying</a></li><li><a href="#the-beacon-lesson-minimal-answers-still-leak-membership">The Beacon lesson: minimal answers still leak membership</a></li><li><a href="#federated-datasets-what-moves-and-what-stays">Federated datasets: what moves and what stays</a></li><li><a href="#designing-privacy-aware-biomedical-infrastructure">Designing privacy-aware biomedical infrastructure</a></li></ul>
+      </aside>
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Alexander Goncearenco (Alex Goncearenco)</div>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="../../rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

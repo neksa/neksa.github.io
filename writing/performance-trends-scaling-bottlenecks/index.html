@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance trends and scaling bottlenecks in biomolecular AI | Alex Goncearenco</title>
+  <meta name="description" content="Compute scaling improves biomolecular representation learning, yet wet-lab data volume, label noise, and physical dynamics remain the primary bottlenecks.">
+  <meta property="og:title" content="Performance trends and scaling bottlenecks in biomolecular AI | Alex Goncearenco">
+  <meta property="og:description" content="Compute scaling improves biomolecular representation learning, yet wet-lab data volume, label noise, and physical dynamics remain the primary bottlenecks.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../../rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span>Alex Goncearenco</span>
+      </a>
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../">Overview</a><a href="../../research/">Research</a><a href="../../writing/" aria-current="page">Writing</a><a href="../../projects/">Projects</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+    <div class="container article-layout">
+      <article class="prose">
+        <header class="article-header">
+          <div class="card-meta">
+            <span class="badge">Scaling</span>
+            <a class="meta-date" href="../">&larr; All writing</a>
+          </div>
+          <h1>Performance trends and scaling bottlenecks in biomolecular AI</h1>
+          <p class="article-summary">Compute scaling improves biomolecular representation learning, yet wet-lab data volume, label noise, and physical dynamics remain the primary bottlenecks.</p>
+          <div class="article-meta">
+            <span>Alex Goncearenco</span>
+            <span>&middot;</span>
+            <time datetime="2026-09-19">Sep 19, 2026</time>
+            <span>&middot;</span>
+            <span>2 min read</span>
+          </div>
+          <div class="tag-row" style="margin-top:0.85rem;"><span class="tag">Scaling</span><span class="tag">Structural ML</span><span class="tag">Drug Discovery</span></div>
+        </header>
+        <figure class="diagram-card"><svg viewBox="0 0 720 220" role="img" aria-label="Scaling bottlenecks across sequence pretraining, structure, and drug discovery assays">
+        <rect x="20" y="26" width="210" height="168" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="125" y="54" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Sequence &amp; Structure</text>
+        <text x="125" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">Large evolutionary corpora</text>
+        <rect x="44" y="102" width="162" height="14" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+        <rect x="44" y="102" width="136" height="14" rx="4" fill="var(--accent)"/>
+        <text x="125" y="136" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink)">High compute leverage</text>
+        <text x="125" y="160" text-anchor="middle" font-size="10.5" fill="var(--muted)">Limit: O(L^3) pair ops &amp;</text>
+        <text x="125" y="176" text-anchor="middle" font-size="10.5" fill="var(--muted)">conformational ensembles</text>
+
+        <rect x="255" y="26" width="210" height="168" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="360" y="54" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Affinity &amp; Selectivity</text>
+        <text x="360" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">Noisy, biased assay tables</text>
+        <rect x="279" y="102" width="162" height="14" rx="4" fill="var(--surface-alt)" stroke="var(--border)"/>
+        <rect x="279" y="102" width="84" height="14" rx="4" fill="var(--amber)"/>
+        <text x="360" y="136" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink)">Moderate compute leverage</text>
+        <text x="360" y="160" text-anchor="middle" font-size="10.5" fill="var(--muted)">Limit: assay heterogeneity</text>
+        <text x="360" y="176" text-anchor="middle" font-size="10.5" fill="var(--muted)">&amp; paralog specificity</text>
+
+        <rect x="490" y="26" width="210" height="168" rx="8" fill="var(--surface-alt)" stroke="var(--amber)" stroke-width="1.5"/>
+        <text x="595" y="54" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Cellular &amp; Clinical</text>
+        <text x="595" y="76" text-anchor="middle" font-size="11" fill="var(--muted)">Sparse multi-scale readouts</text>
+        <rect x="514" y="102" width="162" height="14" rx="4" fill="var(--surface)" stroke="var(--border)"/>
+        <rect x="514" y="102" width="42" height="14" rx="4" fill="var(--amber)"/>
+        <text x="595" y="136" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--ink)">Data-limited regime</text>
+        <text x="595" y="160" text-anchor="middle" font-size="10.5" fill="var(--muted)">Limit: experimental loop</text>
+        <text x="595" y="176" text-anchor="middle" font-size="10.5" fill="var(--muted)">speed &amp; causal biology</text>
+      </svg><figcaption>Figure 1. Representation pretraining scales with compute, while downstream discovery hits experimental data and dynamics ceilings.</figcaption></figure>
+        <p>Scaling laws from text and vision do not transfer automatically to biomolecular discovery. Larger models extract patterns faster from sequence and structure archives. Real bottlenecks then shift toward data diversity, label noise, and physical dynamics.</p>
+<h2 id="where-scaling-works-well">Where scaling works well</h2>
+<p>Tasks backed by massive evolutionary or self-supervised corpora benefit reliably from larger compute budgets. Protein language models improve smoothly on evolutionary plausibility and contact signal as sequence corpora and parameter counts grow.</p>
+<p>All-atom co-folding models also gain accuracy from larger schedules, distillation sets, and multi-modal supervision across proteins, nucleic acids, and ligands.</p>
+<h2 id="structural-and-computational-bottlenecks">Structural and computational bottlenecks</h2>
+<p>Even within pure structure prediction, specific architectural costs limit routine deployment at scale:</p>
+<ul><li>Pair representations and triangle attention scale cubically in compute and quadratically in memory with token count.</li><li>Multi-chain assemblies, covalent ligands, and long nucleic acid complexes rapidly saturate GPU memory.</li><li>Iterative diffusion or flow-matching sampling adds inference latency when screening millions of candidate ligands or designs.</li></ul>
+<p>Equivariant sparse architectures and non-triangle backbones offer promising efficiency gains, especially when compute budgets are modest or screening throughput dominates accuracy margins.</p>
+<h2 id="the-harder-bottleneck-experimental-data-and-dynamics">The harder bottleneck: experimental data and dynamics</h2>
+<p>In drug discovery, predicting a single static crystal pose rarely finishes the job. Therapeutic efficacy depends on binding free energy, kinetics, selectivity across close paralogs, conformational ensembles, and cellular ADME properties.</p>
+<p>Experimental data for these properties grows orders of magnitude more slowly than internet text. Public affinity databases contain high measurement heterogeneity, publication bias toward active compounds, and severe target imbalance.</p>
+<div class="table-wrap"><table><thead><tr><th>Regime</th><th>Dominant constraint</th><th>Highest-leverage investment</th></tr></thead><tbody><tr><td>Static structure prediction</td><td>Pairwise compute, MSA depth, and rare fold coverage</td><td>Efficient architectures, cleaner assembly curation, and conformational ensembles</td></tr>
+<tr><td>Affinity and selectivity</td><td>Small noisy datasets and assay confounding</td><td>Standardized experimental panels, active learning, and physics-informed priors</td></tr>
+<tr><td>Cellular and clinical outcomes</td><td>Multi-scale biology and sparse human readouts</td><td>Mechanistic assays, causal biomarkers, and tight lab-in-the-loop iteration</td></tr></tbody></table></div>
+<h2 id="implications-for-research-strategy">Implications for research strategy</h2>
+<p>Throwing larger models at small, uncurated assay tables yields diminishing returns quickly. Progress in computational drug discovery comes from pairing well-calibrated architectures with higher-signal experimental data, leakage-free evaluation, and closed-loop wet-lab verification.</p>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <div><a href="../">&larr; Back to all writing</a></div>
+          <div><a href="../contextualizing-biology-chemistry-assays/">Contextualizing biology and chemistry assays for machine learning &rarr;</a></div>
+        </nav>
+      </article>
+      <aside class="toc" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul><li><a href="#where-scaling-works-well">Where scaling works well</a></li><li><a href="#structural-and-computational-bottlenecks">Structural and computational bottlenecks</a></li><li><a href="#the-harder-bottleneck-experimental-data-and-dynamics">The harder bottleneck: experimental data and dynamics</a></li><li><a href="#implications-for-research-strategy">Implications for research strategy</a></li></ul>
+      </aside>
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Alexander Goncearenco (Alex Goncearenco)</div>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="../../rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

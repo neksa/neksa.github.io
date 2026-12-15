@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic research architectures and where they break | Alex Goncearenco</title>
+  <meta name="description" content="Tool-using research agents accelerate scientific workflows only when execution and verification remain separate from language generation.">
+  <meta property="og:title" content="Agentic research architectures and where they break | Alex Goncearenco">
+  <meta property="og:description" content="Tool-using research agents accelerate scientific workflows only when execution and verification remain separate from language generation.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../../rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span>Alex Goncearenco</span>
+      </a>
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../">Overview</a><a href="../../research/">Research</a><a href="../../writing/" aria-current="page">Writing</a><a href="../../projects/">Projects</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+    <div class="container article-layout">
+      <article class="prose">
+        <header class="article-header">
+          <div class="card-meta">
+            <span class="badge">Agentic AI</span>
+            <a class="meta-date" href="../">&larr; All writing</a>
+          </div>
+          <h1>Agentic research architectures and where they break</h1>
+          <p class="article-summary">Tool-using research agents accelerate scientific workflows only when execution and verification remain separate from language generation.</p>
+          <div class="article-meta">
+            <span>Alex Goncearenco</span>
+            <span>&middot;</span>
+            <time datetime="2026-12-10">Dec 10, 2026</time>
+            <span>&middot;</span>
+            <span>2 min read</span>
+          </div>
+          <div class="tag-row" style="margin-top:0.85rem;"><span class="tag">Agentic AI</span><span class="tag">Drug Discovery</span><span class="tag">Computational Biology</span></div>
+        </header>
+        <figure class="diagram-card"><svg viewBox="0 0 720 242" role="img" aria-label="Agentic research architecture with verification gate">
+        <defs>
+          <marker id="arrow-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+          <marker id="arrow-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)"/>
+          </marker>
+        </defs>
+        <text x="332" y="16" text-anchor="middle" font-size="11" font-weight="500" fill="var(--amber)">Fail-closed feedback on schema or evidence mismatch</text>
+        <path d="M 562 56 L 562 28 L 102 28 L 102 52" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrow-warn)"/>
+
+        <rect x="20" y="56" width="165" height="84" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <text x="102" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">1. Planner Agent</text>
+        <text x="102" y="107" text-anchor="middle" font-size="11" fill="var(--muted)">Hypotheses &amp; queries</text>
+        <text x="102" y="124" text-anchor="middle" font-size="11" fill="var(--muted)">No direct state edits</text>
+
+        <rect x="235" y="56" width="185" height="84" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="327" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">2. Deterministic Tools</text>
+        <text x="327" y="107" text-anchor="middle" font-size="11" fill="var(--muted)">Pinned APIs &amp; scripts</text>
+        <text x="327" y="124" text-anchor="middle" font-size="11" fill="var(--muted)">Typed tables + hashes</text>
+
+        <rect x="470" y="56" width="185" height="84" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+        <text x="562" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">3. Verification Gate</text>
+        <text x="562" y="107" text-anchor="middle" font-size="11" fill="var(--muted)">Provenance &amp; controls</text>
+        <text x="562" y="124" text-anchor="middle" font-size="11" fill="var(--muted)">Rejects ungrounded claims</text>
+
+        <rect x="180" y="174" width="520" height="48" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="440" y="202" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--ink)">Immutable Artifact Store (IDs, timestamps, missing-evidence flags)</text>
+
+        <line x1="185" y1="98" x2="232" y2="98" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-ag)"/>
+        <line x1="420" y1="98" x2="467" y2="98" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrow-ag)"/>
+        <line x1="327" y1="140" x2="327" y2="171" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-ag)"/>
+        <line x1="562" y1="140" x2="562" y2="171" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-ag)"/>
+      </svg><figcaption>Figure 1. Separating language-based planning from deterministic tool execution and independent verification.</figcaption></figure>
+        <p>Agentic research systems fail most often when they blur hypothesis generation with unverified execution. In drug discovery, a plausible narrative can hide a wrong isoform, a stale mapping, or an inverted assay sign.</p>
+<h2 id="why-biomedical-research-resists-generic-agent-loops">Why biomedical research resists generic agent loops</h2>
+<p>Most general coding agents optimize for a clear local test suite. Basic biology and drug discovery rarely offer an immediate oracle. An agent queries protein databases, runs structure predictors, parses chemical assays, and synthesizes literature claims across incompatible schemas.</p>
+<p>Errors compound silently across those hops:</p>
+<ul><li>Identifier drift maps a gene symbol to the wrong splice isoform or ortholog.</li><li>Tool schemas hide defaults such as pH, protonation state, or coordinate frames.</li><li>Context compaction drops negative controls and exclusion criteria while keeping positive claims.</li><li>Fluency masks weak evidence when an agent summarizes a preprint beside a curated dataset.</li></ul>
+<p>A strong research architecture treats the language model as an orchestrator, never as the ground-truth store.</p>
+<h2 id="separating-exploration-from-verifiable-execution">Separating exploration from verifiable execution</h2>
+<p>Useful agentic architectures split work into three distinct layers. Each layer enforces a strict contract.</p>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Responsibility</th><th>Failure check</th></tr></thead><tbody><tr><td>Planning and synthesis</td><td>Propose hypotheses, select tools, and summarize findings.</td><td>Every claim links to a stored artifact or source record.</td></tr>
+<tr><td>Deterministic tooling</td><td>Query APIs, run pipelines, filter tables, and compute statistics.</td><td>Schema validation, checksums, and unit checks run automatically.</td></tr>
+<tr><td>Verification gate</td><td>Audit provenance, negative controls, and biological sanity.</td><td>Independent scripts or reviewers reject unverifiable outputs.</td></tr></tbody></table></div>
+<p>When an agent writes analysis code, that code should run against immutable inputs and emit structured tables. Downstream steps then read the emitted tables rather than copying numbers out of chat transcripts.</p>
+<h2 id="memory-drift-and-multi-agent-failure-modes">Memory drift and multi-agent failure modes</h2>
+<p>Teams often add more subagents to solve complex biomedical tasks. Without shared state contracts, extra agents multiply failure modes.</p>
+<p>A planner subagent drops an inclusion filter. A literature subagent cites an old assay from a different cell line. A synthesis agent reconciles both stories into one smooth report. The reader sees coherent prose with broken scientific grounding.</p>
+<p>Three concrete practices prevent this drift:</p>
+<ul><li>Store intermediate evidence as typed artifacts with immutable IDs and timestamps.</li><li>Pass artifact references between agents instead of paraphrased summaries.</li><li>Require explicit recording of missing results so absence of evidence never reads as a negative result.</li></ul>
+<h2 id="where-agents-actually-help-today">Where agents actually help today</h2>
+<p>Agents already deliver real value in bounded scientific engineering tasks. They excel at identifier reconciliation, pipeline scaffolding, literature triage with strict citation checks, and systematic failure inspection across large model runs.</p>
+<p>In therapeutic programs, speed matters only when a scientist can audit every step before spending wet-lab budget. Designing for inspectability beats chasing full autonomy.</p>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <div><a href="../reproducibility-data-versioning/">&larr; Data versioning, reproducibility, and verifiability in computational biology</a></div>
+          <div></div>
+        </nav>
+      </article>
+      <aside class="toc" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul><li><a href="#why-biomedical-research-resists-generic-agent-loops">Why biomedical research resists generic agent loops</a></li><li><a href="#separating-exploration-from-verifiable-execution">Separating exploration from verifiable execution</a></li><li><a href="#memory-drift-and-multi-agent-failure-modes">Memory drift and multi-agent failure modes</a></li><li><a href="#where-agents-actually-help-today">Where agents actually help today</a></li></ul>
+      </aside>
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Alexander Goncearenco (Alex Goncearenco)</div>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="../../rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

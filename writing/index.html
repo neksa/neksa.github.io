@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing | Alex Goncearenco</title>
+  <meta name="description" content="Essays and technical opinions by Alex Goncearenco on biomolecular AI, reproducibility, privacy, and drug discovery.">
+  <meta property="og:title" content="Writing | Alex Goncearenco">
+  <meta property="og:description" content="Essays and technical opinions by Alex Goncearenco on biomolecular AI, reproducibility, privacy, and drug discovery.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span>Alex Goncearenco</span>
+      </a>
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../">Overview</a><a href="../research/">Research</a><a href="../writing/" aria-current="page">Writing</a><a href="../projects/">Projects</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+    <div class="container">
+      <header class="page-intro">
+        <p class="eyebrow">Writing &amp; opinions</p>
+        <h1>Notes on biomolecular AI, data integrity, and research systems</h1>
+        <p>Essays on agentic research architectures, reproducibility, genomic privacy, out-of-distribution evaluation, assay contextualization, and scaling bottlenecks.</p>
+      </header>
+      <div class="filter-bar" data-filter-bar="writing" role="group" aria-label="Filter essays by category">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (6)</button><button type="button" class="filter-btn" data-filter="Agentic AI" aria-pressed="false">Agentic AI</button><button type="button" class="filter-btn" data-filter="Reproducibility" aria-pressed="false">Reproducibility</button><button type="button" class="filter-btn" data-filter="Privacy" aria-pressed="false">Privacy</button><button type="button" class="filter-btn" data-filter="Generalization" aria-pressed="false">Generalization</button><button type="button" class="filter-btn" data-filter="Assays" aria-pressed="false">Assays</button><button type="button" class="filter-btn" data-filter="Scaling" aria-pressed="false">Scaling</button>
+      </div>
+      <div class="grid-2"><article class="card" data-filter-group="writing" data-filter-tags="Agentic AI|Agentic AI|Drug Discovery|Computational Biology">
+    <div class="card-meta">
+      <span class="badge">Agentic AI</span>
+      <span class="meta-date">Dec 10, 2026 &middot; 2 min read</span>
+    </div>
+    <h3><a href="../writing/agentic-research-architectures/">Agentic research architectures and where they break</a></h3>
+    <p>Tool-using research agents accelerate scientific workflows only when execution and verification remain separate from language generation.</p>
+    <div class="tag-row"><span class="tag">Agentic AI</span><span class="tag">Drug Discovery</span><span class="tag">Computational Biology</span></div>
+  </article><article class="card" data-filter-group="writing" data-filter-tags="Reproducibility|Reproducibility|Data Versioning|Provenance">
+    <div class="card-meta">
+      <span class="badge">Reproducibility</span>
+      <span class="meta-date">Nov 28, 2026 &middot; 2 min read</span>
+    </div>
+    <h3><a href="../writing/reproducibility-data-versioning/">Data versioning, reproducibility, and verifiability in computational biology</a></h3>
+    <p>Reproducible computational science requires immutable inputs, content-addressed pipelines, and explicit acceptance criteria before compute runs.</p>
+    <div class="tag-row"><span class="tag">Reproducibility</span><span class="tag">Data Versioning</span><span class="tag">Provenance</span></div>
+  </article><article class="card" data-filter-group="writing" data-filter-tags="Privacy|Privacy|Federated Data|Genomics">
+    <div class="card-meta">
+      <span class="badge">Privacy</span>
+      <span class="meta-date">Nov 12, 2026 &middot; 2 min read</span>
+    </div>
+    <h3><a href="../writing/genomic-privacy-federated-beacons/">Genomic privacy: federated datasets, Beacons, and re-identification risk</a></h3>
+    <p>De-identified biomedical datasets and simple presence queries still leak personally identifiable information unless access systems enforce formal privacy boundaries.</p>
+    <div class="tag-row"><span class="tag">Privacy</span><span class="tag">Federated Data</span><span class="tag">Genomics</span></div>
+  </article><article class="card" data-filter-group="writing" data-filter-tags="Generalization|Generalization|Benchmarks|Structural ML">
+    <div class="card-meta">
+      <span class="badge">Generalization</span>
+      <span class="meta-date">Oct 25, 2026 &middot; 2 min read</span>
+    </div>
+    <h3><a href="../writing/data-dependencies-ood-evaluation/">Model performance depends on data: measuring out-of-distribution generalization</a></h3>
+    <p>Random splits inflate biomolecular model scores through homology memorization; real evaluation requires cluster, interface, and temporal splits.</p>
+    <div class="tag-row"><span class="tag">Generalization</span><span class="tag">Benchmarks</span><span class="tag">Structural ML</span></div>
+  </article><article class="card" data-filter-group="writing" data-filter-tags="Assays|Assays|Drug Discovery|Data Quality">
+    <div class="card-meta">
+      <span class="badge">Assays</span>
+      <span class="meta-date">Oct 8, 2026 &middot; 2 min read</span>
+    </div>
+    <h3><a href="../writing/contextualizing-biology-chemistry-assays/">Contextualizing biology and chemistry assays for machine learning</a></h3>
+    <p>Combining assay endpoints without construct, format, and protocol metadata corrupts training labels and misleads downstream optimization.</p>
+    <div class="tag-row"><span class="tag">Assays</span><span class="tag">Drug Discovery</span><span class="tag">Data Quality</span></div>
+  </article><article class="card" data-filter-group="writing" data-filter-tags="Scaling|Scaling|Structural ML|Drug Discovery">
+    <div class="card-meta">
+      <span class="badge">Scaling</span>
+      <span class="meta-date">Sep 19, 2026 &middot; 2 min read</span>
+    </div>
+    <h3><a href="../writing/performance-trends-scaling-bottlenecks/">Performance trends and scaling bottlenecks in biomolecular AI</a></h3>
+    <p>Compute scaling improves biomolecular representation learning, yet wet-lab data volume, label noise, and physical dynamics remain the primary bottlenecks.</p>
+    <div class="tag-row"><span class="tag">Scaling</span><span class="tag">Structural ML</span><span class="tag">Drug Discovery</span></div>
+  </article></div>
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Alexander Goncearenco (Alex Goncearenco)</div>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="../rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

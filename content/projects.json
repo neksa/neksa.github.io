@@ -1,0 +1,173 @@
+{
+  "intro": "Personal interactive games, educational reviews, reproducible data pipelines, experimental ML models, and community bioinformatics tools.",
+  "projects": [
+    {
+      "id": "domario",
+      "name": "DOMARIO",
+      "category": "Mini-Game",
+      "status": "Live web game",
+      "tagline": "Side-scrolling protein platformer from N-terminus to C-terminus.",
+      "description": "Generates playable platformer levels directly from live UniProt annotations. Domains form solid ground, helices let you climb, beta strands bounce, disorder crumbles, and transmembrane regions turn slippery.",
+      "highlights": [
+        "Supports any human gene symbol via the UniProt REST API (try TP53, EGFR, or INS).",
+        "Includes offline TP53 demo mode, shareable gene URLs, and a global leaderboard."
+      ],
+      "links": [
+        { "label": "Play DOMARIO", "url": "https://neksa.github.io/domario/", "primary": true },
+        { "label": "Try EGFR level", "url": "https://neksa.github.io/domario/?gene=EGFR" },
+        { "label": "Source on GitHub", "url": "https://github.com/neksa/domario" }
+      ],
+      "tags": ["TypeScript", "Canvas", "UniProt API", "Game"]
+    },
+    {
+      "id": "cofold-review",
+      "name": "Co-folding Models: An Explainable Review",
+      "category": "Educational Resource",
+      "status": "23-chapter technical review",
+      "tagline": "An accessible guide to biomolecular co-folding models for ML and applied-math readers.",
+      "description": "Explains AlphaFold2/3, Chai, Boltz, BoltzGen, Protenix, Pearl, IsoDDE, and ESMFold2 without assuming prior structural biology vocabulary. Covers modalities, conditioning, templates, training regimes, compute cost, and affinity prediction.",
+      "highlights": [
+        "Written in modular HTML chapters with automated link checking and dark/light Mermaid architecture diagrams.",
+        "Separates shared architectural primitives from model-specific design choices."
+      ],
+      "links": [
+        { "label": "Repository on GitHub", "url": "https://github.com/neksa/cofold-review", "primary": true }
+      ],
+      "tags": ["Structural ML", "Co-folding", "Educational", "Diagrams"]
+    },
+    {
+      "id": "reproducible-research-guidelines",
+      "name": "Accountable & Reproducible Research Guidelines",
+      "category": "Educational Resource",
+      "status": "Open guidelines & templates",
+      "tagline": "Practical standards for preserving inputs, code, provenance, and compute records.",
+      "description": "Defines concrete engineering practices for computational biology, ML, and agentic research. Distinguishes artifact restoration, deterministic recomputation, stochastic repetition, and independent scientific replication.",
+      "highlights": [
+        "Covers Git + DVC data versioning, content hashes, adoption checklists, and asynchronous compute design.",
+        "Separates established principles from documented tool behavior and proposed workflows."
+      ],
+      "links": [
+        { "label": "Read on GitHub", "url": "https://github.com/neksa/reproducible-research-guidelines", "primary": true }
+      ],
+      "tags": ["Reproducibility", "DVC", "Provenance", "Guide"]
+    },
+    {
+      "id": "openfda-faers",
+      "name": "OpenFDA FAERS Reproducible Pipeline",
+      "category": "Open Pipeline",
+      "status": "Published Quarto report",
+      "tagline": "Every FDA adverse event report since 2004 in one hash-pinned DVC pipeline.",
+      "description": "Processes 20.6 million deduplicated cases across both LAERS and FAERS eras. Performs version deduplication, ingredient normalization, disproportionality scoring, Mantel-Haenszel stratification, record linkage, and MedDRA vocabulary drift analysis.",
+      "highlights": [
+        "Pins every archive and intermediate artifact by hash via DVC with 140 automated statistical tests.",
+        "Quantifies redundancy (16.8% version-superseded/retracted) and confounder effects transparently."
+      ],
+      "links": [
+        { "label": "Read the report", "url": "https://neksa.github.io/openfda-faers/", "primary": true },
+        { "label": "Pipeline on GitHub", "url": "https://github.com/neksa/openfda-faers" }
+      ],
+      "tags": ["DVC", "Pharmacovigilance", "Quarto", "Python"]
+    },
+    {
+      "id": "mole",
+      "name": "mole",
+      "category": "Open Model",
+      "status": "Experimental ML project",
+      "tagline": "A ~4.7M-parameter multi-scale protein model doing folding, design, and docking with no MSA.",
+      "description": "Tests whether one shared equivariant flow-matching trunk can operate across chain, residue, and atom scales. Unifies folding, inverse folding, de novo design, and docking through observation masks.",
+      "highlights": [
+        "Trains overnight on Apple Silicon (M1 Max) and scales unchanged to GPU clusters.",
+        "Uses biological assemblies and 30% sequence-identity cluster splits with auditable split rules."
+      ],
+      "links": [
+        { "label": "Repository on GitHub", "url": "https://github.com/neksa/mole", "primary": true }
+      ],
+      "tags": ["PyTorch", "Flow Matching", "Protein Design", "SO(3)"]
+    },
+    {
+      "id": "pinder",
+      "name": "PINDER",
+      "category": "Bioinformatics Tool",
+      "status": "Open benchmark & Python package",
+      "tagline": "Protein Interaction Dataset and Evaluation Resource for leakage-free docking.",
+      "description": "Provides a large-scale annotated dataset and evaluation framework for deep-learning protein-protein docking models. Applies structural interface clustering across holo, apo, and predicted structures.",
+      "highlights": [
+        "Solves homology leakage that inflated scores on earlier protein docking benchmarks.",
+        "Co-developed with collaborators at VantAI and academic partners."
+      ],
+      "links": [
+        { "label": "GitHub Repository", "url": "https://github.com/pinder-org/pinder", "primary": true },
+        { "label": "Preprint (DOI)", "url": "https://doi.org/10.1101/2024.07.17.603980" }
+      ],
+      "tags": ["PPI Docking", "Benchmark", "Python", "Structural ML"]
+    },
+    {
+      "id": "mutagene",
+      "name": "MutaGene",
+      "category": "Bioinformatics Tool",
+      "status": "PyPI package & NCBI web server",
+      "tagline": "Command-line and web toolkit for cancer mutational processes and driver ranking.",
+      "description": "Analyzes DNA context-dependent mutational profiles, decomposes mutational signatures, and ranks candidate cancer driver mutations against background mutagenesis models.",
+      "highlights": [
+        "Available as an installable Python package on PyPI and an online resource hosted at NCBI.",
+        "Supports single-tumor and cohort-level MAF analysis."
+      ],
+      "links": [
+        { "label": "NCBI MutaGene Server", "url": "https://www.ncbi.nlm.nih.gov/research/mutagene/", "primary": true },
+        { "label": "PyPI Package", "url": "https://pypi.org/project/mutagene/" },
+        { "label": "Source on GitHub", "url": "https://github.com/neksa/mutagene" }
+      ],
+      "tags": ["Python", "Cancer Genomics", "CLI", "NCBI"]
+    },
+    {
+      "id": "mutabind2",
+      "name": "MutaBind & MutaBind2",
+      "category": "Bioinformatics Tool",
+      "status": "Web server",
+      "tagline": "Predicting how single and multiple mutations alter protein-protein binding affinity.",
+      "description": "Calculates binding free-energy changes upon missense mutations in protein complexes using molecular mechanics, structural modeling, and statistical features.",
+      "highlights": [
+        "Supports both single-site and multi-site mutation modeling for disease variant interpretation.",
+        "Widely used web server developed during research at NCBI / NIH and collaborating labs."
+      ],
+      "links": [
+        { "label": "MutaBind2 Server", "url": "https://mutabind.org/v2", "primary": true },
+        { "label": "Paper (iScience)", "url": "https://doi.org/10.1016/j.isci.2020.100939" }
+      ],
+      "tags": ["Protein Interfaces", "Variant Effects", "Web Server"]
+    },
+    {
+      "id": "methyltosnp",
+      "name": "MethylToSNP",
+      "category": "Bioinformatics Tool",
+      "status": "R package",
+      "tagline": "Extracting SNP genotypes directly from Illumina DNA methylation arrays.",
+      "description": "Identifies single nucleotide polymorphisms directly from beta-value patterns in Illumina DNA methylation arrays without requiring separate genotyping or sequencing runs.",
+      "highlights": [
+        "Helps researchers flag variant-confounded CpG probes and illustrates genotype signal inside epigenetic data.",
+        "Published in Epigenetics & Chromatin (2019)."
+      ],
+      "links": [
+        { "label": "Source on GitHub", "url": "https://github.com/elnitskilab/MethylToSNP", "primary": true },
+        { "label": "Paper (DOI)", "url": "https://doi.org/10.1186/s13072-019-0321-6" }
+      ],
+      "tags": ["R", "Epigenetics", "Genomics", "SNPs"]
+    },
+    {
+      "id": "spacer",
+      "name": "SPACER",
+      "category": "Bioinformatics Tool",
+      "status": "Allostery web server",
+      "tagline": "Interactive statistical-mechanical modeling of allosteric communication from 3D structures.",
+      "description": "Maps allosteric signaling pathways and binding-leverage sites from static protein coordinates by analyzing thermodynamic changes in internal protein dynamics.",
+      "highlights": [
+        "Shows how ligand binding regulates distant functional sites without requiring visible hinge movements.",
+        "Published in Nucleic Acids Research (2013)."
+      ],
+      "links": [
+        { "label": "Paper (NAR 2013)", "url": "https://doi.org/10.1093/nar/gkt460", "primary": true }
+      ],
+      "tags": ["Allostery", "Biophysics", "3D Structure"]
+    }
+  ]
+}

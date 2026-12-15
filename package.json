@@ -1,0 +1,12 @@
+{
+  "name": "neksa-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal website of Alexander (Alex) Goncearenco at neksa.github.io",
+  "scripts": {
+    "build": "node src/build.mjs --out .",
+    "dev": "node src/serve.mjs --out . --dir .",
+    "check": "node src/check.mjs --out ."
+  }
+}

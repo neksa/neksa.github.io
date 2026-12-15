@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model performance depends on data: measuring out-of-distribution generalization | Alex Goncearenco</title>
+  <meta name="description" content="Random splits inflate biomolecular model scores through homology memorization; real evaluation requires cluster, interface, and temporal splits.">
+  <meta property="og:title" content="Model performance depends on data: measuring out-of-distribution generalization | Alex Goncearenco">
+  <meta property="og:description" content="Random splits inflate biomolecular model scores through homology memorization; real evaluation requires cluster, interface, and temporal splits.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../../rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span>Alex Goncearenco</span>
+      </a>
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../">Overview</a><a href="../../research/">Research</a><a href="../../writing/" aria-current="page">Writing</a><a href="../../projects/">Projects</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+    <div class="container article-layout">
+      <article class="prose">
+        <header class="article-header">
+          <div class="card-meta">
+            <span class="badge">Generalization</span>
+            <a class="meta-date" href="../">&larr; All writing</a>
+          </div>
+          <h1>Model performance depends on data: measuring out-of-distribution generalization</h1>
+          <p class="article-summary">Random splits inflate biomolecular model scores through homology memorization; real evaluation requires cluster, interface, and temporal splits.</p>
+          <div class="article-meta">
+            <span>Alex Goncearenco</span>
+            <span>&middot;</span>
+            <time datetime="2026-10-25">Oct 25, 2026</time>
+            <span>&middot;</span>
+            <span>2 min read</span>
+          </div>
+          <div class="tag-row" style="margin-top:0.85rem;"><span class="tag">Generalization</span><span class="tag">Benchmarks</span><span class="tag">Structural ML</span></div>
+        </header>
+        <figure class="diagram-card"><svg viewBox="0 0 720 230" role="img" aria-label="In-distribution versus out-of-distribution performance decay across similarity bins">
+        <line x1="74" y1="184" x2="670" y2="184" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <line x1="74" y1="28" x2="74" y2="184" stroke="var(--border-strong)" stroke-width="1.5"/>
+
+        <line x1="74" y1="68" x2="670" y2="68" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="74" y1="126" x2="670" y2="126" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <text x="372" y="216" text-anchor="middle" font-size="12" fill="var(--muted)">Novelty relative to training support (High similarity &rarr; True OOD)</text>
+        <text x="26" y="108" text-anchor="middle" font-size="12" fill="var(--muted)" transform="rotate(-90 26 108)">Evaluation metric</text>
+
+        <text x="150" y="200" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">Near homologs</text>
+        <text x="365" y="200" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">Remote family / scaffold</text>
+        <text x="580" y="200" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">Novel interface / target</text>
+
+        <path d="M 110 48 C 250 50, 440 54, 630 62" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-dasharray="6 4"/>
+        <path d="M 110 52 C 230 62, 370 112, 630 158" fill="none" stroke="var(--accent)" stroke-width="2.8"/>
+
+        <circle cx="110" cy="52" r="4" fill="var(--accent)"/>
+        <circle cx="365" cy="108" r="4" fill="var(--accent)"/>
+        <circle cx="630" cy="158" r="4" fill="var(--accent)"/>
+
+        <rect x="430" y="22" width="234" height="58" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+        <line x1="444" y1="41" x2="474" y2="41" stroke="var(--amber)" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <text x="484" y="45" font-size="11" fill="var(--ink)">Leaky random split (memorized)</text>
+        <line x1="444" y1="62" x2="474" y2="62" stroke="var(--accent)" stroke-width="2.6"/>
+        <text x="484" y="66" font-size="11" fill="var(--ink)">Cluster / temporal OOD split</text>
+      </svg><figcaption>Figure 1. Apparent accuracy stays high under random splits, whereas stratified similarity bins expose out-of-distribution decay.</figcaption></figure>
+        <p>In biomolecular machine learning, architecture changes often move benchmark numbers less than silent train-test leakage. When evaluation sets contain near-homologs of training examples, models look accurate by memorizing known structures and scaffolds rather than learning physical principles.</p>
+<h2 id="why-random-splits-fail-in-biology-and-chemistry">Why random splits fail in biology and chemistry</h2>
+<p>Biological sequences, protein structures, and medicinal chemistry libraries are heavily clustered by evolution and human research focus. A random split places closely related kinases, paralogous interfaces, or congeneric chemical series on both sides of the evaluation boundary.</p>
+<p>Common leakage vectors include:</p>
+<ul><li>Sequence homology across paralogs and orthologs in protein modeling.</li><li>Interface similarity when distinct chains share a conserved binding motif.</li><li>Chemical scaffold overlap where train and test ligands differ by one substituent.</li><li>Temporal leakage when models use pre-trained embeddings trained on future PDB releases.</li></ul>
+<p>On a leaky split, a high-capacity model wins by memorization. In an active drug discovery campaign targeting a novel pocket or chemotype, that same model often collapses.</p>
+<h2 id="designing-splits-that-mirror-discovery-regimes">Designing splits that mirror discovery regimes</h2>
+<p>Out-of-distribution evaluation is not a single metric. Teams must define which axis of novelty matches the intended use case and build splits along that exact axis.</p>
+<div class="table-wrap"><table><thead><tr><th>Split strategy</th><th>Axis of generalization tested</th><th>Real-world analogue</th></tr></thead><tbody><tr><td>Sequence or fold cluster split</td><td>Unseen protein families and topologies</td><td>Modeling a novel structural target</td></tr>
+<tr><td>Interface cluster split</td><td>Unseen binding modes and partner geometries</td><td>Predicting de novo protein-protein complexes</td></tr>
+<tr><td>Scaffold or Murcko split</td><td>Unseen chemical series</td><td>Hit expansion into new intellectual property space</td></tr>
+<tr><td>Temporal split</td><td>Future targets, complexes, and assay campaigns</td><td>Prospective triage in discovery</td></tr></tbody></table></div>
+<p>Benchmarks such as PINDER enforce interface-level clustering across holo, apo, and predicted inputs. These splits expose sharp accuracy drops hidden by older datasets.</p>
+<h2 id="measuring-distance-from-training-support">Measuring distance from training support</h2>
+<p>Every prediction in drug discovery should carry a distance-to-training diagnostic alongside its confidence score. Sequence identity, structural TM-score to nearest training complex, and chemical Tanimoto similarity show whether a model is interpolating or extrapolating.</p>
+<p>Reporting stratified metrics across similarity bins exposes where performance actually decays. A calibrated model that flags low support saves far more lab budget than an overconfident model trained on leaky splits.</p>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <div><a href="../contextualizing-biology-chemistry-assays/">&larr; Contextualizing biology and chemistry assays for machine learning</a></div>
+          <div><a href="../genomic-privacy-federated-beacons/">Genomic privacy: federated datasets, Beacons, and re-identification risk &rarr;</a></div>
+        </nav>
+      </article>
+      <aside class="toc" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul><li><a href="#why-random-splits-fail-in-biology-and-chemistry">Why random splits fail in biology and chemistry</a></li><li><a href="#designing-splits-that-mirror-discovery-regimes">Designing splits that mirror discovery regimes</a></li><li><a href="#measuring-distance-from-training-support">Measuring distance from training support</a></li></ul>
+      </aside>
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Alexander Goncearenco (Alex Goncearenco)</div>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="../../rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>

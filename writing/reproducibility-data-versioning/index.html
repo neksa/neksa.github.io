@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data versioning, reproducibility, and verifiability in computational biology | Alex Goncearenco</title>
+  <meta name="description" content="Reproducible computational science requires immutable inputs, content-addressed pipelines, and explicit acceptance criteria before compute runs.">
+  <meta property="og:title" content="Data versioning, reproducibility, and verifiability in computational biology | Alex Goncearenco">
+  <meta property="og:description" content="Reproducible computational science requires immutable inputs, content-addressed pipelines, and explicit acceptance criteria before compute runs.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../../rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">AG</span>
+        <span>Alex Goncearenco</span>
+      </a>
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../../">Overview</a><a href="../../research/">Research</a><a href="../../writing/" aria-current="page">Writing</a><a href="../../projects/">Projects</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+    <div class="container article-layout">
+      <article class="prose">
+        <header class="article-header">
+          <div class="card-meta">
+            <span class="badge">Reproducibility</span>
+            <a class="meta-date" href="../">&larr; All writing</a>
+          </div>
+          <h1>Data versioning, reproducibility, and verifiability in computational biology</h1>
+          <p class="article-summary">Reproducible computational science requires immutable inputs, content-addressed pipelines, and explicit acceptance criteria before compute runs.</p>
+          <div class="article-meta">
+            <span>Alex Goncearenco</span>
+            <span>&middot;</span>
+            <time datetime="2026-11-28">Nov 28, 2026</time>
+            <span>&middot;</span>
+            <span>2 min read</span>
+          </div>
+          <div class="tag-row" style="margin-top:0.85rem;"><span class="tag">Reproducibility</span><span class="tag">Data Versioning</span><span class="tag">Provenance</span></div>
+        </header>
+        <figure class="diagram-card"><svg viewBox="0 0 720 220" role="img" aria-label="Content-addressed provenance pipeline DAG">
+        <defs>
+          <marker id="arrow-pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <rect x="20" y="20" width="165" height="50" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="102" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Raw Inputs</text>
+        <text x="102" y="59" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">SHA-256 + release</text>
+
+        <rect x="20" y="86" width="165" height="50" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="102" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Code &amp; Env</text>
+        <text x="102" y="125" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">Git commit + lock</text>
+
+        <rect x="20" y="152" width="165" height="50" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="102" y="174" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">Parameters</text>
+        <text x="102" y="191" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--muted)">params.yaml</text>
+
+        <rect x="250" y="64" width="180" height="92" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+        <text x="340" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Tracked Compute</text>
+        <text x="340" y="116" text-anchor="middle" font-size="11" fill="var(--muted)">dvc.yaml / dvc.lock</text>
+        <text x="340" y="135" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--accent)">records failed runs too</text>
+
+        <rect x="495" y="34" width="200" height="62" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="595" y="60" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">Result Tables</text>
+        <text x="595" y="79" text-anchor="middle" font-size="10.5" fill="var(--muted)">Durable remote + hashes</text>
+
+        <rect x="495" y="124" width="200" height="62" rx="8" fill="var(--surface-alt)" stroke="var(--amber)" stroke-width="1.4"/>
+        <text x="595" y="150" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">Figures &amp; Reports</text>
+        <text x="595" y="169" text-anchor="middle" font-size="10.5" fill="var(--muted)">Fast rebuild, decoupled</text>
+
+        <path d="M 185 45 L 218 45 L 218 92 L 247 92" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-pr)"/>
+        <line x1="185" y1="111" x2="247" y2="111" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-pr)"/>
+        <path d="M 185 177 L 218 177 L 218 130 L 247 130" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-pr)"/>
+        <path d="M 430 110 L 462 110 L 462 65 L 492 65" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-pr)"/>
+        <line x1="595" y1="96" x2="595" y2="121" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-pr)"/>
+      </svg><figcaption>Figure 1. Content-addressed pipeline separating immutable inputs, compute stages, and fast downstream reporting.</figcaption></figure>
+        <p>Computational biology results become trustworthy only when inputs, code, environments, and outputs survive independently of the machine that ran them. A notebook screenshot or an unversioned URL does not constitute a scientific record.</p>
+<h2 id="four-distinct-meanings-of-reproduction">Four distinct meanings of reproduction</h2>
+<p>Researchers often argue about reproducibility because they conflate four different checks. Naming the target check before running an experiment prevents false confidence.</p>
+<div class="table-wrap"><table><thead><tr><th>Check</th><th>What it verifies</th><th>What it does not prove</th></tr></thead><tbody><tr><td>Artifact restoration</td><td>Recorded output bytes match their stored hashes.</td><td>Fresh code execution works today.</td></tr>
+<tr><td>Deterministic recomputation</td><td>Re-running code reproduces exact outputs bit for bit.</td><td>Results hold under hardware or seed variation.</td></tr>
+<tr><td>Statistical repetition</td><td>Independent stochastic runs match declared distributions.</td><td>The underlying scientific hypothesis holds on new data.</td></tr>
+<tr><td>Scientific replication</td><td>Independent experiments test the biological question.</td><td>One pipeline can automate experimental truth.</td></tr></tbody></table></div>
+<p>Restoring a cached model weight proves integrity and availability. It never replaces an independent replicate.</p>
+<h2 id="why-raw-identifiers-and-urls-drift">Why raw identifiers and URLs drift</h2>
+<p>Public bioinformatics databases evolve constantly. A UniProt entry updates its sequence or isoform boundary. An RCSB PDB release revises coordinates or biological assemblies. A ChEMBL release corrects assay units.</p>
+<p>Recording only an accession code or download URL leaves future runs exposed to silent drift. Whenever access rules allow, freeze the downloaded bytes and record a SHA-256 checksum alongside the acquisition date and release identifier.</p>
+<p>When privacy or licensing rules prohibit copying raw files, record the exact query, endpoint, schema version, and access protocol. Document the resulting reproduction boundary openly.</p>
+<h2 id="content-addressed-pipelines-over-manual-scripts">Content-addressed pipelines over manual scripts</h2>
+<p>A sustainable workflow separates code versioning from large data storage. Git tracks scripts, parameter files, lockfiles, and lightweight manifests. A data versioning tool such as DVC tracks large datasets, intermediate tables, and model weights in durable remote storage.</p>
+<p>Every stage declares four explicit items:</p>
+<ul><li>Input files and reference databases by content hash.</li><li>Executable code and pinned software environment.</li><li>Parameter values stored in versioned configuration files.</li><li>Output artifacts and provenance linking them to the exact run.</li></ul>
+<p>Separate plotting from expensive computation. A figure script should read preserved summary tables and finish in seconds, so visual edits never trigger multi-day recomputation.</p>
+<h2 id="keeping-records-of-failed-and-asynchronous-compute">Keeping records of failed and asynchronous compute</h2>
+<p>Expensive GPU runs and structure predictions frequently fail or produce negative results. Treating cluster jobs as disposable loses critical evidence and causes teams to repeat dead ends.</p>
+<p>Persist job manifests, random seeds, hyperparameters, and failure diagnostics alongside successful outputs. Verifiable science depends on knowing which hypotheses failed just as much as which ones succeeded.</p>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <div><a href="../genomic-privacy-federated-beacons/">&larr; Genomic privacy: federated datasets, Beacons, and re-identification risk</a></div>
+          <div><a href="../agentic-research-architectures/">Agentic research architectures and where they break &rarr;</a></div>
+        </nav>
+      </article>
+      <aside class="toc" aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <ul><li><a href="#four-distinct-meanings-of-reproduction">Four distinct meanings of reproduction</a></li><li><a href="#why-raw-identifiers-and-urls-drift">Why raw identifiers and URLs drift</a></li><li><a href="#content-addressed-pipelines-over-manual-scripts">Content-addressed pipelines over manual scripts</a></li><li><a href="#keeping-records-of-failed-and-asynchronous-compute">Keeping records of failed and asynchronous compute</a></li></ul>
+      </aside>
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Alexander Goncearenco (Alex Goncearenco)</div>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="../../rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/app.js" defer></script>
+</body>
+</html>
