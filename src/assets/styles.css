@@ -388,7 +388,6 @@ main {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--muted);
-  white-space: nowrap;
 }
 
 .item-desc {
