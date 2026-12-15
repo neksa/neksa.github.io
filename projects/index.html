@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Alex Goncearenco</title>
+  <meta name="description" content="Open-source bioinformatics tools, reproducible pipelines, educational reviews, mini-games, and earlier student projects by Alex Goncearenco.">
+  <meta property="og:title" content="Projects | Alex Goncearenco">
+  <meta property="og:description" content="Open-source bioinformatics tools, reproducible pipelines, educational reviews, mini-games, and earlier student projects by Alex Goncearenco.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">Alex Goncearenco</a>
+      <div class="nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../">Overview</a><a href="../research/">Research</a><a href="../writing/">Writing</a><a href="../projects/" aria-current="page">Projects</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle>Dark</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    
+    <div class="container">
+      <header class="page-intro">
+        <p class="kicker">Projects &amp; tools</p>
+        <h1>Software, educational resources, mini-games, and earlier work</h1>
+        <p>Open benchmarks, bioinformatics tools, reproducible pipelines, educational courses and reviews, interactive games, and earlier student and open-source projects.</p>
+      </header>
+      <div class="filter-bar" data-filter-bar="projects" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (14)</button><button type="button" class="filter-btn" data-filter="Bioinformatics Tool" aria-pressed="false">Bioinformatics Tool</button><button type="button" class="filter-btn" data-filter="Mini-Game" aria-pressed="false">Mini-Game</button><button type="button" class="filter-btn" data-filter="Educational Resource" aria-pressed="false">Educational Resource</button><button type="button" class="filter-btn" data-filter="Open Pipeline" aria-pressed="false">Open Pipeline</button><button type="button" class="filter-btn" data-filter="Open Model" aria-pressed="false">Open Model</button><button type="button" class="filter-btn" data-filter="Student Project" aria-pressed="false">Student Project</button>
+      </div>
+      <ul class="ruled-list"><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|Benchmarks|Structural ML|Python">
+    <div class="item-top">
+      <h3 class="item-title">PINDER &amp; PLINDER</h3>
+      <span class="item-meta">Bioinformatics Tool &middot; Open benchmarks</span>
+    </div>
+    <p class="item-desc">Co-led open benchmark datasets with MIT, NVIDIA, and the University of Basel establishing quality-control and interface-clustered evaluation standards for biomolecular docking across academia and industry.</p>
+    <ul class="item-bullets"><li>Separates holo, apo, and predicted structures with strict structural clustering to prevent homology leakage.</li><li>Widely adopted evaluation suites for deep-learning docking and co-folding models.</li></ul>
+    <div class="item-links"><a href="https://pinder.sh" target="_blank" rel="noopener noreferrer">pinder.sh &rarr;</a><a href="https://plinder.sh" target="_blank" rel="noopener noreferrer">plinder.sh &rarr;</a><a href="https://github.com/pinder-org/pinder" target="_blank" rel="noopener noreferrer">PINDER GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Mini-Game|TypeScript|Canvas|UniProt API">
+    <div class="item-top">
+      <h3 class="item-title">DOMARIO</h3>
+      <span class="item-meta">Mini-Game &middot; Live web game</span>
+    </div>
+    <p class="item-desc">Generates playable platformer levels directly from live UniProt annotations. Domains form solid ground, helices let you climb, beta strands bounce, disorder crumbles, and transmembrane regions turn slippery.</p>
+    <ul class="item-bullets"><li>Supports any human gene symbol via the UniProt REST API (try TP53, EGFR, or INS).</li><li>Includes offline TP53 demo mode, shareable gene URLs, and a global leaderboard.</li></ul>
+    <div class="item-links"><a href="https://neksa.github.io/domario/" target="_blank" rel="noopener noreferrer">Play DOMARIO &rarr;</a><a href="https://neksa.github.io/domario/?gene=EGFR" target="_blank" rel="noopener noreferrer">Try EGFR level &rarr;</a><a href="https://github.com/neksa/domario" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Educational Resource|Structural ML|Co-folding|Educational">
+    <div class="item-top">
+      <h3 class="item-title">Co-folding Models: An Explainable Review</h3>
+      <span class="item-meta">Educational Resource &middot; 23-chapter review</span>
+    </div>
+    <p class="item-desc">Explains AlphaFold2/3, Chai, Boltz, BoltzGen, Protenix, Pearl, IsoDDE, and ESMFold2 without assuming prior structural biology vocabulary. Covers modalities, conditioning, templates, training regimes, compute cost, and affinity prediction.</p>
+    <ul class="item-bullets"><li>Modular HTML chapters with automated link verification and dark/light Mermaid architecture diagrams.</li><li>Separates shared architectural primitives from model-specific design choices.</li></ul>
+    <div class="item-links"><a href="https://github.com/neksa/cofold-review" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Educational Resource|Reproducibility|DVC|Provenance">
+    <div class="item-top">
+      <h3 class="item-title">Accountable &amp; Reproducible Research Guidelines</h3>
+      <span class="item-meta">Educational Resource &middot; Guidelines &amp; templates</span>
+    </div>
+    <p class="item-desc">Defines concrete engineering practices for computational biology, ML, and agentic research. Distinguishes artifact restoration, deterministic recomputation, stochastic repetition, and independent scientific replication.</p>
+    <ul class="item-bullets"><li>Covers Git + DVC data versioning, content hashes, adoption checklists, and asynchronous compute design.</li><li>Separates established principles from documented tool behavior and proposed workflows.</li></ul>
+    <div class="item-links"><a href="https://github.com/neksa/reproducible-research-guidelines" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Educational Resource|Teaching|Python|NIH / FAES">
+    <div class="item-top">
+      <h3 class="item-title">Applied Machine Learning in Python (FAES / NIH)</h3>
+      <span class="item-meta">Educational Resource &middot; Graduate course (2016–2019)</span>
+    </div>
+    <p class="item-desc">Designed and taught an applied machine learning and deep learning course in Python at the Foundation for Advanced Education in the Sciences (FAES) Graduate School at the NIH.</p>
+    <ul class="item-bullets"><li>Created hands-on Python exercises tailored for bench biologists and non-computational researchers.</li><li>Emphasized evaluation discipline, overfitting traps, and practical ML best practices.</li></ul>
+    
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Open Pipeline|DVC|Pharmacovigilance|Quarto">
+    <div class="item-top">
+      <h3 class="item-title">OpenFDA FAERS Reproducible Pipeline</h3>
+      <span class="item-meta">Open Pipeline &middot; Quarto report &amp; DVC</span>
+    </div>
+    <p class="item-desc">Processes 20.6 million deduplicated cases across both LAERS and FAERS eras. Performs version deduplication, ingredient normalization, disproportionality scoring, Mantel-Haenszel stratification, record linkage, and MedDRA vocabulary drift analysis.</p>
+    <ul class="item-bullets"><li>Pins every archive and intermediate artifact by hash via DVC with 140 automated statistical tests.</li><li>Quantifies redundancy (16.8% version-superseded/retracted) and confounder effects transparently.</li></ul>
+    <div class="item-links"><a href="https://neksa.github.io/openfda-faers/" target="_blank" rel="noopener noreferrer">Read report &rarr;</a><a href="https://github.com/neksa/openfda-faers" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Open Model|PyTorch|Flow Matching|SO(3)">
+    <div class="item-top">
+      <h3 class="item-title">mole</h3>
+      <span class="item-meta">Open Model &middot; Experimental ML</span>
+    </div>
+    <p class="item-desc">Tests whether one shared equivariant flow-matching trunk can operate across chain, residue, and atom scales. Unifies folding, inverse folding, de novo design, and docking through observation masks.</p>
+    <ul class="item-bullets"><li>Trains overnight on Apple Silicon (M1 Max) and scales unchanged to GPU clusters.</li><li>Uses biological assemblies and 30% sequence-identity cluster splits with auditable split rules.</li></ul>
+    <div class="item-links"><a href="https://github.com/neksa/mole" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|Python|Cancer Genomics|NCBI">
+    <div class="item-top">
+      <h3 class="item-title">MutaGene</h3>
+      <span class="item-meta">Bioinformatics Tool &middot; PyPI &amp; NCBI server</span>
+    </div>
+    <p class="item-desc">Analyzes DNA context-dependent mutational profiles, decomposes mutational signatures, and ranks candidate cancer driver mutations against background mutagenesis models.</p>
+    <ul class="item-bullets"><li>Available as an installable Python package on PyPI and an online resource hosted at NCBI.</li><li>Supports single-tumor and cohort-level MAF analysis.</li></ul>
+    <div class="item-links"><a href="https://www.ncbi.nlm.nih.gov/research/mutagene/" target="_blank" rel="noopener noreferrer">NCBI Server &rarr;</a><a href="https://pypi.org/project/mutagene/" target="_blank" rel="noopener noreferrer">PyPI &rarr;</a><a href="https://github.com/neksa/mutagene" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|Protein Interfaces|Variant Effects">
+    <div class="item-top">
+      <h3 class="item-title">MutaBind &amp; MutaBind2</h3>
+      <span class="item-meta">Bioinformatics Tool &middot; Web server</span>
+    </div>
+    <p class="item-desc">Calculates binding free-energy changes upon missense mutations in protein complexes using molecular mechanics, structural modeling, and statistical features.</p>
+    <ul class="item-bullets"><li>Supports single-site and multi-site mutation modeling for disease variant interpretation.</li><li>Developed during research at NCBI / NIH with collaborating groups.</li></ul>
+    <div class="item-links"><a href="https://mutabind.org/v2" target="_blank" rel="noopener noreferrer">MutaBind2 Server &rarr;</a><a href="https://doi.org/10.1016/j.isci.2020.100939" target="_blank" rel="noopener noreferrer">Paper (iScience) &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|R|Epigenetics|SNPs">
+    <div class="item-top">
+      <h3 class="item-title">MethylToSNP</h3>
+      <span class="item-meta">Bioinformatics Tool &middot; R package</span>
+    </div>
+    <p class="item-desc">Identifies single nucleotide polymorphisms directly from beta-value patterns in Illumina DNA methylation arrays without requiring separate genotyping or sequencing runs.</p>
+    <ul class="item-bullets"><li>Flags variant-confounded CpG probes and illustrates genotype signal inside epigenetic arrays.</li><li>Published in Epigenetics &amp; Chromatin (2019).</li></ul>
+    <div class="item-links"><a href="https://github.com/elnitskilab/MethylToSNP" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a><a href="https://doi.org/10.1186/s13072-019-0321-6" target="_blank" rel="noopener noreferrer">Paper (DOI) &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Bioinformatics Tool|Allostery|Biophysics|3D Structure">
+    <div class="item-top">
+      <h3 class="item-title">SPACER</h3>
+      <span class="item-meta">Bioinformatics Tool &middot; Web server</span>
+    </div>
+    <p class="item-desc">Maps allosteric signaling pathways and binding-leverage sites from static protein coordinates by analyzing thermodynamic changes in internal protein dynamics.</p>
+    <ul class="item-bullets"><li>Shows how ligand binding regulates distant functional sites without requiring visible hinge movements.</li><li>Published in Nucleic Acids Research (2013).</li></ul>
+    <div class="item-links"><a href="https://doi.org/10.1093/nar/gkt460" target="_blank" rel="noopener noreferrer">Paper (NAR 2013) &rarr;</a></div>
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Student Project|CADD|Ion Channels|Cardiotoxicity|ADME/T">
+    <div class="item-top">
+      <h3 class="item-title">KCNQ1 Structure-Based Cardiotoxicity Safety Model</h3>
+      <span class="item-meta">Student Project &middot; MS Bioinformatics / Solvay Pharmaceuticals (2006–2007)</span>
+    </div>
+    <p class="item-desc">Computer-aided drug design project conducted at Solvay Pharmaceuticals (later acquired by Abbott Labs) during the MS in Bioinformatics at the University of Cologne. Built structure-based safety models predicting cardiotoxicity liabilities against the voltage-gated potassium ion channel KCNQ1 to flag safety risks earlier in ADME/T lead triage.</p>
+    <ul class="item-bullets"><li>Validated structure-based KCNQ1 binding and liability predictions experimentally through site-directed mutagenesis and patch-clamp assays.</li><li>Enabled earlier cardiotoxicity flags and assay prioritization in preclinical ADME/T workflows.</li></ul>
+    
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Student Project|Cheminformatics|Open Source|GSoC">
+    <div class="item-top">
+      <h3 class="item-title">Strigi Cheminformatics &amp; Biology Search Plugin</h3>
+      <span class="item-meta">Student Project &middot; Google Summer of Code (2007)</span>
+    </div>
+    <p class="item-desc">Added chemistry and biology file-format support to the Strigi desktop search engine during Google Summer of Code 2007, mapping structured domain fields and identifiers to ontology-aligned tags.</p>
+    <ul class="item-bullets"><li>Enabled domain-aware metadata extraction and retrieval across scientific file formats.</li><li>Awarded Google Summer of Code Scholarship.</li></ul>
+    
+  </li><li class="ruled-item" data-filter-group="projects" data-filter-tags="Student Project|Beowulf Cluster|MPI|Neural Architecture|MS Thesis">
+    <div class="item-top">
+      <h3 class="item-title">Modeling Parallel Processes in Biosystems (Beowulf Cluster &amp; Pseudo-Optical Neural Network)</h3>
+      <span class="item-meta">Student Project &middot; MS Thesis (June 2004)</span>
+    </div>
+    <p class="item-desc">MS Computer Science thesis exploring an artificial network of interfering neurons whose potentials evolve through periodic-signal interference to model holographic phenomena and distributed associative memory. Built a portable 4-node VIA EPIA-V8000 (800 MHz) Beowulf cluster in a custom 0.5m aluminum rack under 150 W peak power, benchmarked it with Beff and NAS Parallel Benchmarks (LU), and parallelized the simulator over Linux and MPICH.</p>
+    <ul class="item-bullets"><li>Constructed a portable 4-node Mini-ITX Beowulf cluster with a modified four-headed power supply and Linux + MPICH.</li><li>Parallelized an interfering-neuron pseudo-optical simulator over MPI for holographic image reconstruction and associative memory experiments.</li></ul>
+    <div class="item-links"><a href="../assets/docs/goncearenco-2004-modeling-parallel-processes-in-biosystems.pdf" target="_blank">Read MS thesis PDF (2004) &rarr;</a></div>
+  </li></ul>
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Alexander Goncearenco, PhD</div>
+      <div class="footer-links">
+        <a href="https://scholar.google.com/citations?user=ymDYZ3kAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="../rss.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

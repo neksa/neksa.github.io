@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Alex Goncearenco Writing</title>
+    <link>https://neksa.github.io/writing/</link>
+    <description>Research-to-production AI and computational biology leader bridging physics, molecular modeling, and ML platforms across industry, government, and academia.</description>
+    <language>en-us</language>
+    <item>
+      <title>Agentic research architectures and where they break</title>
+      <link>https://neksa.github.io/writing/agentic-research-architectures/</link>
+      <guid>https://neksa.github.io/writing/agentic-research-architectures/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Tool-using research agents accelerate scientific workflows only when execution and verification remain separate from language generation.</description>
+    </item>
+    <item>
+      <title>Data versioning, reproducibility, and verifiability in computational biology</title>
+      <link>https://neksa.github.io/writing/reproducibility-data-versioning/</link>
+      <guid>https://neksa.github.io/writing/reproducibility-data-versioning/</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Reproducible computational science requires immutable inputs, content-addressed pipelines, and explicit acceptance criteria before compute runs.</description>
+    </item>
+    <item>
+      <title>Genomic privacy: federated datasets, Beacons, and re-identification risk</title>
+      <link>https://neksa.github.io/writing/genomic-privacy-federated-beacons/</link>
+      <guid>https://neksa.github.io/writing/genomic-privacy-federated-beacons/</guid>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+      <description>De-identified biomedical datasets and simple presence queries still leak personally identifiable information unless access systems enforce formal privacy boundaries.</description>
+    </item>
+    <item>
+      <title>Model performance depends on data: measuring out-of-distribution generalization</title>
+      <link>https://neksa.github.io/writing/data-dependencies-ood-evaluation/</link>
+      <guid>https://neksa.github.io/writing/data-dependencies-ood-evaluation/</guid>
+      <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Random splits inflate biomolecular model scores through homology memorization; real evaluation requires cluster, interface, and temporal splits.</description>
+    </item>
+    <item>
+      <title>Contextualizing biology and chemistry assays for machine learning</title>
+      <link>https://neksa.github.io/writing/contextualizing-biology-chemistry-assays/</link>
+      <guid>https://neksa.github.io/writing/contextualizing-biology-chemistry-assays/</guid>
+      <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
+      <description>Combining assay endpoints without construct, format, and protocol metadata corrupts training labels and misleads downstream optimization.</description>
+    </item>
+    <item>
+      <title>Performance trends and scaling bottlenecks in biomolecular AI</title>
+      <link>https://neksa.github.io/writing/performance-trends-scaling-bottlenecks/</link>
+      <guid>https://neksa.github.io/writing/performance-trends-scaling-bottlenecks/</guid>
+      <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
+      <description>Compute scaling improves biomolecular representation learning, yet wet-lab data volume, label noise, and physical dynamics remain the primary bottlenecks.</description>
+    </item>
+  </channel>
+</rss>

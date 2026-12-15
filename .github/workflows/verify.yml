@@ -1,0 +1,20 @@
+name: Verify site build
+
+on:
+  pull_request:
+    branches: ["master"]
+  push:
+    branches: ["master"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check homepage links and RSS
+        run: npm run check
+      - name: Ensure /domario/ stays intact
+        run: test -s domario/index.html
