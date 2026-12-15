@@ -185,6 +185,20 @@
       "tags": ["Allostery", "Biophysics", "3D Structure"]
     },
     {
+      "id": "kcnq1-safety-model",
+      "name": "KCNQ1 Structure-Based Cardiotoxicity Safety Model",
+      "category": "Student Project",
+      "status": "MS Bioinformatics / Solvay Pharmaceuticals (2006–2007)",
+      "tagline": "Structure-based potassium ion channel (KCNQ1) cardiotoxicity risk modeling validated by mutagenesis and patch-clamp assays.",
+      "description": "Computer-aided drug design project conducted at Solvay Pharmaceuticals (later acquired by Abbott Labs) during the MS in Bioinformatics at the University of Cologne. Built structure-based safety models predicting cardiotoxicity liabilities against the voltage-gated potassium ion channel KCNQ1 to flag safety risks earlier in ADME/T lead triage.",
+      "highlights": [
+        "Validated structure-based KCNQ1 binding and liability predictions experimentally through site-directed mutagenesis and patch-clamp assays.",
+        "Enabled earlier cardiotoxicity flags and assay prioritization in preclinical ADME/T workflows."
+      ],
+      "links": [],
+      "tags": ["CADD", "Ion Channels", "Cardiotoxicity", "ADME/T"]
+    },
+    {
       "id": "strigi-gsoc",
       "name": "Strigi Cheminformatics & Biology Search Plugin",
       "category": "Student Project",
