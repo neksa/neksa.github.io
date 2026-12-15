@@ -196,15 +196,17 @@ function renderPostRow(post, prefix) {
   </li>`;
 }
 
-function renderProjectRow(project, compact = false) {
+function renderProjectRow(project, compact = false, prefix = "./") {
   const filterTokens = [project.category, ...project.tags].join("|");
   const linksHtml =
     project.links && project.links.length > 0
       ? `<div class="item-links">${project.links
-          .map(
-            (l) =>
-              `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} &rarr;</a>`
-          )
+          .map((l) => {
+            const isExternal = /^https?:\/\//.test(l.url);
+            const href = isExternal ? l.url : `${prefix}${l.url.replace(/^\.\//, "")}`;
+            const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : ' target="_blank"';
+            return `<a href="${escapeHtml(href)}"${attrs}>${escapeHtml(l.label)} &rarr;</a>`;
+          })
           .join("")}</div>`
       : "";
 
@@ -286,7 +288,7 @@ function buildHomePage(profile, research, posts, projectsData) {
   const featuredProjects = featuredIds
     .map((id) => projectsData.projects.find((p) => p.id === id))
     .filter(Boolean)
-    .map((p) => renderProjectRow(p, true))
+    .map((p) => renderProjectRow(p, true, "./"))
     .join("");
 
   const bodyHtml = `
@@ -508,7 +510,7 @@ function buildProjectsPage(profile, projectsData) {
     )
   ].join("");
 
-  const rows = projectsData.projects.map((p) => renderProjectRow(p, false)).join("");
+  const rows = projectsData.projects.map((p) => renderProjectRow(p, false, "../")).join("");
 
   const bodyHtml = `
     <div class="container">
@@ -604,9 +606,7 @@ export function build() {
   const projectsData = readJson(path.join(CONTENT_DIR, "projects.json"));
   const posts = loadPosts();
 
-  for (const file of fs.readdirSync(ASSETS_DIR)) {
-    fs.copyFileSync(path.join(ASSETS_DIR, file), path.join(DIST_DIR, "assets", file));
-  }
+  fs.cpSync(ASSETS_DIR, path.join(DIST_DIR, "assets"), { recursive: true });
   writeOut("favicon.svg", FAVICON_SVG);
   writeOut(".nojekyll", "");
 

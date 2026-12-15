@@ -200,17 +200,19 @@
     },
     {
       "id": "pseudo-optical-nn",
-      "name": "Parallel Computer for a Pseudo-Optical Neural Network Architecture",
+      "name": "Modeling Parallel Processes in Biosystems (Beowulf Cluster & Pseudo-Optical Neural Network)",
       "category": "Student Project",
-      "status": "MS Computer Science (2004)",
-      "tagline": "Parallel computing architecture designed to execute a pseudo-optical neural network model.",
-      "description": "Student project during the MS in Computer Science (Parallel Computing and Machine Learning, State University of Moldova) exploring how a parallel computer architecture can execute a pseudo-optical neural network.",
+      "status": "MS Thesis (June 2004)",
+      "tagline": "Hand-built 4-node VIA EPIA Beowulf mini-cluster (<150 W) running an MPI-parallelized pseudo-optical neural network simulator.",
+      "description": "MS Computer Science thesis exploring an artificial network of interfering neurons whose potentials evolve through periodic-signal interference to model holographic phenomena and distributed associative memory. Built a portable 4-node VIA EPIA-V8000 (800 MHz) Beowulf cluster in a custom 0.5m aluminum rack under 150 W peak power, benchmarked it with Beff and NAS Parallel Benchmarks (LU), and parallelized the simulator over Linux and MPICH.",
       "highlights": [
-        "Investigated parallel execution layouts matched to optical-style signal propagation and weighted summation.",
-        "Early hands-on foundation in parallel systems and neural computation."
+        "Constructed a portable 4-node Mini-ITX Beowulf cluster with a modified four-headed power supply and Linux + MPICH.",
+        "Parallelized an interfering-neuron pseudo-optical simulator over MPI for holographic image reconstruction and associative memory experiments."
       ],
-      "links": [],
-      "tags": ["Parallel Computing", "Neural Architecture", "Student Project"]
+      "links": [
+        { "label": "Read MS thesis PDF (2004)", "url": "assets/docs/goncearenco-2004-modeling-parallel-processes-in-biosystems.pdf", "primary": true }
+      ],
+      "tags": ["Beowulf Cluster", "MPI", "Neural Architecture", "MS Thesis"]
     }
   ]
 }

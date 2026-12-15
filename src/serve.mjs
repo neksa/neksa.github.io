@@ -26,6 +26,7 @@ const MIME = {
   ".xml": "application/xml; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
+  ".pdf": "application/pdf",
   ".ico": "image/x-icon"
 };
 
