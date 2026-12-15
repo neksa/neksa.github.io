@@ -215,6 +215,47 @@ export function renderDiagram(key) {
         <text x="595" y="160" text-anchor="middle" font-size="10.5" fill="var(--muted)">Limit: experimental loop</text>
         <text x="595" y="176" text-anchor="middle" font-size="10.5" fill="var(--muted)">speed &amp; causal biology</text>
       </svg>`
+    },
+    "extreme-adaptation": {
+      caption: "Figure 1. Extreme environments apply dual pressure on nucleotide and amino acid physics across DNA, RNA, proteins, and PPIs, compressing codon entropy.",
+      svg: `<svg viewBox="0 0 720 236" role="img" aria-label="Molecular adaptation across DNA, RNA, protein, and PPI layers and codon entropy loss">
+        <defs>
+          <marker id="arrow-ex" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+          </marker>
+        </defs>
+        <text x="360" y="18" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--amber)">EXTREME ENVIRONMENTAL PRESSURE (HEAT, SALINITY, OXIDATIVE STRESS)</text>
+        <line x1="60" y1="26" x2="660" y2="26" stroke="var(--amber)" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+        <rect x="20" y="42" width="146" height="84" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="93" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">DNA</text>
+        <text x="93" y="88" text-anchor="middle" font-size="10.5" fill="var(--muted)">Base stacking &amp;</text>
+        <text x="93" y="104" text-anchor="middle" font-size="10.5" fill="var(--muted)">strand integrity</text>
+
+        <rect x="198" y="42" width="146" height="84" rx="7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+        <text x="271" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">RNA</text>
+        <text x="271" y="88" text-anchor="middle" font-size="10.5" fill="var(--muted)">Stem stability &amp;</text>
+        <text x="271" y="104" text-anchor="middle" font-size="10.5" fill="var(--muted)">translation fold</text>
+
+        <rect x="376" y="42" width="146" height="84" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="449" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">Protein</text>
+        <text x="449" y="88" text-anchor="middle" font-size="10.5" fill="var(--muted)">Core packing &amp;</text>
+        <text x="449" y="104" text-anchor="middle" font-size="10.5" fill="var(--muted)">charge networks</text>
+
+        <rect x="554" y="42" width="146" height="84" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="627" y="68" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">PPI Complexes</text>
+        <text x="627" y="88" text-anchor="middle" font-size="10.5" fill="var(--muted)">Oligomeric stability</text>
+        <text x="627" y="104" text-anchor="middle" font-size="10.5" fill="var(--muted)">&amp; binding specificity</text>
+
+        <line x1="166" y1="84" x2="195" y2="84" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-ex)"/>
+        <line x1="344" y1="84" x2="373" y2="84" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-ex)"/>
+        <line x1="522" y1="84" x2="551" y2="84" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-ex)"/>
+
+        <rect x="76" y="152" width="568" height="66" rx="8" fill="var(--surface-alt)" stroke="var(--amber)" stroke-width="1.4"/>
+        <text x="360" y="176" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">Genetic Code Coupling &amp; Loss of Codon Entropy</text>
+        <text x="360" y="196" text-anchor="middle" font-size="11" fill="var(--muted)">Simultaneous selection on nucleotide physics (DNA/RNA) and amino acid physics (Protein/PPI)</text>
+        <text x="360" y="211" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--amber)">Synonymous buffer shrinks &rarr; fundamental genome-proteome tradeoff</text>
+      </svg>`
     }
   };
 

@@ -143,10 +143,11 @@
     },
     {
       "id": "evolution-biophysics",
-      "name": "Protein Evolution, Allostery & Chromatin Biophysics",
+      "name": "Protein Evolution, Extreme Adaptation, Allostery & Biophysics",
       "tag": "Evolution & Biophysics",
-      "summary": "Explaining how modern enzymes emerged from primordial peptide loops and how thermodynamic allostery and nucleosome dynamics govern molecular function.",
+      "summary": "Explaining how modern enzymes emerged from primordial peptide loops and how extreme environments, thermodynamic allostery, and nucleosome dynamics govern molecular function.",
       "highlights": [
+        "Molecular adaptation across DNA, RNA, proteins, and PPIs reveals severe dual nucleotide/amino-acid pressure and loss of codon entropy in extreme environments.",
         "Elementary Functional Loops show how modern enzymes assembled from short ~25 to 30 amino acid units binding ATP and metal ions.",
         "Thermodynamic allostery methods demonstrate remote regulation through internal vibrational entropy without large mechanical hinges.",
         "Microsecond molecular dynamics simulations reveal how histone tail shifts and DNA wrapping govern chromatin accessibility."
@@ -181,8 +182,16 @@
           "authors": "Goncearenco, Berezovsky",
           "venue": "Biology Direct",
           "year": 2014,
-          "doi": "10.1186/s13062-014-0027-2",
-          "takeaway": "Explains genomic and proteomic composition constraints established by codon entropy and macromolecular physics."
+          "doi": "10.1186/s13062-014-0029-2",
+          "takeaway": "Shows how extreme environmental pressure on both DNA and amino acids compresses codon entropy and drives a genome-proteome tradeoff."
+        },
+        {
+          "title": "Molecular mechanisms of adaptation emerging from the physics and evolution of nucleic acids and proteins",
+          "authors": "Goncearenco, Ma, Berezovsky",
+          "venue": "Nucleic Acids Research",
+          "year": 2014,
+          "doi": "10.1093/nar/gkt1336",
+          "takeaway": "Characterizes coupled molecular adaptation mechanisms across DNA, RNA, proteins, and protein-protein interactions."
         },
         {
           "title": "Coverage of protein domain families with structural protein-protein interactions: current progress and future trends",

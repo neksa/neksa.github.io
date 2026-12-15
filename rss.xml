@@ -6,6 +6,13 @@
     <description>Research-to-production AI and computational biology leader bridging physics, molecular modeling, and ML platforms across industry, government, and academia.</description>
     <language>en-us</language>
     <item>
+      <title>Molecular adaptation to extreme environments across DNA, RNA, proteins, and interactions</title>
+      <link>https://neksa.github.io/writing/molecular-adaptation-extreme-environments/</link>
+      <guid>https://neksa.github.io/writing/molecular-adaptation-extreme-environments/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Extreme environments impose coupled physical constraints across DNA, RNA, proteins, and PPIs, collapsing codon entropy under dual nucleotide and amino acid selection.</description>
+    </item>
+    <item>
       <title>Agentic research architectures and where they break</title>
       <link>https://neksa.github.io/writing/agentic-research-architectures/</link>
       <guid>https://neksa.github.io/writing/agentic-research-architectures/</guid>
