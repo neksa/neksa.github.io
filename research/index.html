@@ -12,7 +12,7 @@
   <link rel="alternate" type="application/rss+xml" title="Alex Goncearenco Writing" href="../rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/styles.css">
   <script>
     (function () {
@@ -28,10 +28,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../">
-        <span class="brand-mark" aria-hidden="true">AG</span>
-        <span>Alex Goncearenco</span>
-      </a>
+      <a class="brand" href="../">Alex Goncearenco</a>
       <div class="nav-group">
         <nav class="site-nav" aria-label="Primary">
           <a href="../">Overview</a><a href="../research/" aria-current="page">Research</a><a href="../writing/">Writing</a><a href="../projects/">Projects</a>
@@ -44,123 +41,115 @@
     
     <div class="container">
       <header class="page-intro">
-        <p class="eyebrow">Research profile</p>
+        <p class="kicker">Research profile</p>
         <h1>Research highlights by area</h1>
         <p>My research bridges physical protein modeling and large-scale data science across four areas. See Google Scholar for the complete publication record.</p>
-        <div class="hero-actions"><a class="btn" href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Full publication list on Google Scholar &rarr;</a></div>
+        <p class="page-intro-link"><a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Complete publication list on Google Scholar &rarr;</a></p>
       </header>
       <div class="filter-bar" data-filter-bar="research" role="group" aria-label="Filter research areas">
-        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All areas (4)</button><button type="button" class="filter-btn" data-filter="drug-discovery-ai" aria-pressed="false">Drug Discovery &amp; AI</button><button type="button" class="filter-btn" data-filter="software-benchmarks" aria-pressed="false">Tools &amp; Benchmarks</button><button type="button" class="filter-btn" data-filter="evolution-biophysics" aria-pressed="false">Evolution &amp; Biophysics</button><button type="button" class="filter-btn" data-filter="cancer-genomics" aria-pressed="false">Cancer Genomics</button>
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (4)</button><button type="button" class="filter-btn" data-filter="drug-discovery-ai" aria-pressed="false">Drug Discovery &amp; AI</button><button type="button" class="filter-btn" data-filter="software-benchmarks" aria-pressed="false">Tools &amp; Benchmarks</button><button type="button" class="filter-btn" data-filter="evolution-biophysics" aria-pressed="false">Evolution &amp; Biophysics</button><button type="button" class="filter-btn" data-filter="cancer-genomics" aria-pressed="false">Cancer Genomics</button>
       </div>
-      <section class="area-block" id="drug-discovery-ai" data-filter-group="research" data-filter-tags="drug-discovery-ai">
-        <div class="area-header">
-          <div><span class="badge">Drug Discovery &amp; AI</span></div>
-          <h2>AI-Driven Drug Discovery &amp; Induced Proximity</h2>
-          <p>Applying generative deep learning and leakage-free structural benchmarks to design molecular glues, bifunctional degraders, and novel protein interactions.</p>
-        </div>
-        <ul class="card-list"><li>Develops deep-learning methods at VantAI / Proxima to engineer molecular glues and bifunctional degraders that recruit E3 ubiquitin ligases to disease targets.</li><li>Co-created PINDER to evaluate protein-protein docking models without structural homology leakage.</li></ul>
-        <div class="paper-list"><article class="paper-item">
+      <section class="area-section" id="drug-discovery-ai" data-filter-group="research" data-filter-tags="drug-discovery-ai">
+        <p class="kicker">Drug Discovery &amp; AI</p>
+        <h2>AI-Driven Drug Discovery &amp; Induced Proximity</h2>
+        <p class="area-summary">Applying generative deep learning and leakage-free structural benchmarks to design molecular glues, bifunctional degraders, and novel protein interactions.</p>
+        <ul class="item-bullets"><li>Develops deep-learning methods at VantAI / Proxima to engineer molecular glues and bifunctional degraders that recruit E3 ubiquitin ligases to disease targets.</li><li>Co-created PINDER to evaluate protein-protein docking models without structural homology leakage.</li></ul>
+        <ul class="paper-list"><li class="paper-row">
     <h3 class="paper-title">PINDER: The protein interaction dataset and evaluation resource</h3>
-    <p class="paper-meta">Kovtun, Akdel, Goncearenco, Zhou, Holt, Baugher, Lin, Adeshina, et al. (2024). <span class="paper-venue">bioRxiv</span>.</p>
+    <p class="paper-authors">Kovtun, Akdel, Goncearenco, Zhou, Holt, Baugher, Lin, Adeshina, et al. (2024). <span class="paper-venue">bioRxiv</span>.</p>
     <p class="paper-takeaway">Provides interface-clustered splits across holo, apo, and predicted protein complexes for fair protein-protein docking evaluation.</p>
-    <a class="doi-link" href="https://doi.org/10.1101/2024.07.17.603980" target="_blank" rel="noopener noreferrer">DOI: 10.1101/2024.07.17.603980 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1101/2024.07.17.603980" target="_blank" rel="noopener noreferrer">doi:10.1101/2024.07.17.603980</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">From sequence to function through structure: Deep learning for protein design</h3>
-    <p class="paper-meta">Ferruz, Heinzinger, Akdel, Goncearenco, Naef, Dallago (2023). <span class="paper-venue">Computational and Structural Biotechnology Journal</span>.</p>
+    <p class="paper-authors">Ferruz, Heinzinger, Akdel, Goncearenco, Naef, Dallago (2023). <span class="paper-venue">Computational and Structural Biotechnology Journal</span>.</p>
     <p class="paper-takeaway">Reviews differentiable deep-learning architectures linking protein sequence, three-dimensional structure, and engineered function.</p>
-    <a class="doi-link" href="https://doi.org/10.1016/j.csbj.2022.11.014" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.csbj.2022.11.014 &rarr;</a>
-  </article></div>
-      </section><section class="area-block" id="software-benchmarks" data-filter-group="research" data-filter-tags="software-benchmarks">
-        <div class="area-header">
-          <div><span class="badge">Tools &amp; Benchmarks</span></div>
-          <h2>Open-Source Software &amp; Community Benchmarks</h2>
-          <p>Building accessible web servers, bioinformatics packages, and standardized datasets used across structural biology and genomics.</p>
-        </div>
-        <ul class="card-list"><li>MutaBind and MutaBind2 predict how single and multiple mutations shift protein-protein binding affinity.</li><li>SPACER brings statistical-mechanical modeling of allosteric communication to static 3D protein structures.</li><li>MethylToSNP extracts SNP genotypes directly from Illumina DNA methylation arrays without separate sequencing data.</li></ul>
-        <div class="paper-list"><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1016/j.csbj.2022.11.014" target="_blank" rel="noopener noreferrer">doi:10.1016/j.csbj.2022.11.014</a>
+  </li></ul>
+      </section><section class="area-section" id="software-benchmarks" data-filter-group="research" data-filter-tags="software-benchmarks">
+        <p class="kicker">Tools &amp; Benchmarks</p>
+        <h2>Open-Source Software &amp; Community Benchmarks</h2>
+        <p class="area-summary">Building accessible web servers, bioinformatics packages, and standardized datasets used across structural biology and genomics.</p>
+        <ul class="item-bullets"><li>MutaBind and MutaBind2 predict how single and multiple mutations shift protein-protein binding affinity.</li><li>SPACER brings statistical-mechanical modeling of allosteric communication to static 3D protein structures.</li><li>MethylToSNP extracts SNP genotypes directly from Illumina DNA methylation arrays without separate sequencing data.</li></ul>
+        <ul class="paper-list"><li class="paper-row">
     <h3 class="paper-title">MutaBind2: Predicting the Impacts of Single and Multiple Mutations on Protein-Protein Interactions</h3>
-    <p class="paper-meta">Zhang, Chen, Lu, Zhao, Valdes-Alvarez, Goncearenco, Panchenko, Li (2020). <span class="paper-venue">iScience</span>.</p>
+    <p class="paper-authors">Zhang, Chen, Lu, Zhao, Valdes-Alvarez, Goncearenco, Panchenko, Li (2020). <span class="paper-venue">iScience</span>.</p>
     <p class="paper-takeaway">Calculates binding affinity changes for single and multi-site variants using structural and energetic features.</p>
-    <a class="doi-link" href="https://doi.org/10.1016/j.isci.2020.100939" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.isci.2020.100939 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1016/j.isci.2020.100939" target="_blank" rel="noopener noreferrer">doi:10.1016/j.isci.2020.100939</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">MethylToSNP: identifying SNPs in Illumina DNA methylation array data</h3>
-    <p class="paper-meta">LaBarre, Goncearenco, Petrykowska, Jaratlerdsiri, Bornman, Hayes, Elnitski (2019). <span class="paper-venue">Epigenetics &amp; Chromatin</span>.</p>
+    <p class="paper-authors">LaBarre, Goncearenco, Petrykowska, Jaratlerdsiri, Bornman, Hayes, Elnitski (2019). <span class="paper-venue">Epigenetics &amp; Chromatin</span>.</p>
     <p class="paper-takeaway">Detects underlying SNP genotypes directly from methylation array distributions without separate genotyping assays.</p>
-    <a class="doi-link" href="https://doi.org/10.1186/s13072-019-0321-6" target="_blank" rel="noopener noreferrer">DOI: 10.1186/s13072-019-0321-6 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1186/s13072-019-0321-6" target="_blank" rel="noopener noreferrer">doi:10.1186/s13072-019-0321-6</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">MutaBind estimates and interprets the effects of sequence variants on protein-protein interactions</h3>
-    <p class="paper-meta">Li, Simonetti, Goncearenco, Panchenko (2016). <span class="paper-venue">Nucleic Acids Research</span>.</p>
+    <p class="paper-authors">Li, Simonetti, Goncearenco, Panchenko (2016). <span class="paper-venue">Nucleic Acids Research</span>.</p>
     <p class="paper-takeaway">Combines molecular mechanics, fast side-chain optimization, and statistical potentials to interpret disease variants at protein interfaces.</p>
-    <a class="doi-link" href="https://doi.org/10.1093/nar/gkw374" target="_blank" rel="noopener noreferrer">DOI: 10.1093/nar/gkw374 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1093/nar/gkw374" target="_blank" rel="noopener noreferrer">doi:10.1093/nar/gkw374</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">SPACER: server for predicting allosteric communication and effects of regulation</h3>
-    <p class="paper-meta">Goncearenco, Mitternacht, Yong, Eisenhaber, Eisenhaber, Berezovsky (2013). <span class="paper-venue">Nucleic Acids Research</span>.</p>
+    <p class="paper-authors">Goncearenco, Mitternacht, Yong, Eisenhaber, Eisenhaber, Berezovsky (2013). <span class="paper-venue">Nucleic Acids Research</span>.</p>
     <p class="paper-takeaway">Maps allosteric communication pathways and regulatory sites directly from static three-dimensional protein structures.</p>
-    <a class="doi-link" href="https://doi.org/10.1093/nar/gkt460" target="_blank" rel="noopener noreferrer">DOI: 10.1093/nar/gkt460 &rarr;</a>
-  </article></div>
-      </section><section class="area-block" id="evolution-biophysics" data-filter-group="research" data-filter-tags="evolution-biophysics">
-        <div class="area-header">
-          <div><span class="badge">Evolution &amp; Biophysics</span></div>
-          <h2>Foundational Theories in Protein Evolution &amp; Biophysics</h2>
-          <p>Explaining how modern enzymes emerged from primordial peptide loops and how thermodynamic allostery and nucleosome dynamics control biological function.</p>
-        </div>
-        <ul class="card-list"><li>Elementary Functional Loops show how modern enzymes assembled from short ~25 to 30 amino acid units binding ATP and metal ions.</li><li>Thermodynamic allostery methods demonstrate remote regulation through internal vibrational entropy and dynamics without large mechanical hinges.</li><li>Microsecond molecular dynamics simulations reveal how histone tail shifts and DNA wrapping govern chromatin accessibility.</li></ul>
-        <div class="paper-list"><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1093/nar/gkt460" target="_blank" rel="noopener noreferrer">doi:10.1093/nar/gkt460</a>
+  </li></ul>
+      </section><section class="area-section" id="evolution-biophysics" data-filter-group="research" data-filter-tags="evolution-biophysics">
+        <p class="kicker">Evolution &amp; Biophysics</p>
+        <h2>Foundational Theories in Protein Evolution &amp; Biophysics</h2>
+        <p class="area-summary">Explaining how modern enzymes emerged from primordial peptide loops and how thermodynamic allostery and nucleosome dynamics control biological function.</p>
+        <ul class="item-bullets"><li>Elementary Functional Loops show how modern enzymes assembled from short ~25 to 30 amino acid units binding ATP and metal ions.</li><li>Thermodynamic allostery methods demonstrate remote regulation through internal vibrational entropy and dynamics without large mechanical hinges.</li><li>Microsecond molecular dynamics simulations reveal how histone tail shifts and DNA wrapping govern chromatin accessibility.</li></ul>
+        <ul class="paper-list"><li class="paper-row">
     <h3 class="paper-title">Simple yet functional phosphate-loop proteins</h3>
-    <p class="paper-meta">Romero Romero, Yang, Lin, Toth-Petroczy, Berezovsky, Goncearenco, et al. (2018). <span class="paper-venue">PNAS</span>.</p>
+    <p class="paper-authors">Romero Romero, Yang, Lin, Toth-Petroczy, Berezovsky, Goncearenco, et al. (2018). <span class="paper-venue">PNAS</span>.</p>
     <p class="paper-takeaway">Validates minimal folded phosphate-binding proteins derived from ancestral P-loop structural motifs.</p>
-    <a class="doi-link" href="https://doi.org/10.1073/pnas.1812400115" target="_blank" rel="noopener noreferrer">DOI: 10.1073/pnas.1812400115 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1073/pnas.1812400115" target="_blank" rel="noopener noreferrer">doi:10.1073/pnas.1812400115</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">Coupling between histone conformations and DNA geometry in nucleosomes on a microsecond timescale</h3>
-    <p class="paper-meta">Shaytan, Armeev, Goncearenco, Zhurkin, Landsman, Panchenko (2016). <span class="paper-venue">Journal of Molecular Biology</span>.</p>
+    <p class="paper-authors">Shaytan, Armeev, Goncearenco, Zhurkin, Landsman, Panchenko (2016). <span class="paper-venue">Journal of Molecular Biology</span>.</p>
     <p class="paper-takeaway">Reveals microsecond-scale coupling between histone tail conformations, core dynamics, and nucleosomal DNA geometry.</p>
-    <a class="doi-link" href="https://doi.org/10.1016/j.jmb.2015.12.004" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.jmb.2015.12.004 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1016/j.jmb.2015.12.004" target="_blank" rel="noopener noreferrer">doi:10.1016/j.jmb.2015.12.004</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">The fundamental tradeoff in genomes and proteomes of prokaryotes established by the genetic code, codon entropy, and physics of nucleic acids and proteins</h3>
-    <p class="paper-meta">Goncearenco, Berezovsky (2014). <span class="paper-venue">Biology Direct</span>.</p>
+    <p class="paper-authors">Goncearenco, Berezovsky (2014). <span class="paper-venue">Biology Direct</span>.</p>
     <p class="paper-takeaway">Explains genomic and proteomic composition constraints established by codon entropy and macromolecular physics.</p>
-    <a class="doi-link" href="https://doi.org/10.1186/s13062-014-0027-2" target="_blank" rel="noopener noreferrer">DOI: 10.1186/s13062-014-0027-2 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1186/s13062-014-0027-2" target="_blank" rel="noopener noreferrer">doi:10.1186/s13062-014-0027-2</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">Coverage of protein domain families with structural protein-protein interactions: current progress and future trends</h3>
-    <p class="paper-meta">Goncearenco, Shoemaker, Zhang, Sarychev, Panchenko (2014). <span class="paper-venue">Progress in Biophysics and Molecular Biology</span>.</p>
+    <p class="paper-authors">Goncearenco, Shoemaker, Zhang, Sarychev, Panchenko (2014). <span class="paper-venue">Progress in Biophysics and Molecular Biology</span>.</p>
     <p class="paper-takeaway">Catalogs structural database coverage of domain-family interfaces and estimates gaps for homology modeling.</p>
-    <a class="doi-link" href="https://doi.org/10.1016/j.pbiomolbio.2014.05.005" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.pbiomolbio.2014.05.005 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1016/j.pbiomolbio.2014.05.005" target="_blank" rel="noopener noreferrer">doi:10.1016/j.pbiomolbio.2014.05.005</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">Prototypes of elementary functional loops unravel evolutionary connections between protein functions</h3>
-    <p class="paper-meta">Goncearenco, Berezovsky (2010). <span class="paper-venue">Bioinformatics</span>.</p>
+    <p class="paper-authors">Goncearenco, Berezovsky (2010). <span class="paper-venue">Bioinformatics</span>.</p>
     <p class="paper-takeaway">Identifies conserved elementary functional loop prototypes connecting distant enzyme superfamilies.</p>
-    <a class="doi-link" href="https://doi.org/10.1093/bioinformatics/btq374" target="_blank" rel="noopener noreferrer">DOI: 10.1093/bioinformatics/btq374 &rarr;</a>
-  </article></div>
-      </section><section class="area-block" id="cancer-genomics" data-filter-group="research" data-filter-tags="cancer-genomics">
-        <div class="area-header">
-          <div><span class="badge">Cancer Genomics</span></div>
-          <h2>Cancer Genomics &amp; Variant Interpretation</h2>
-          <p>Modeling local DNA sequence context and endogenous enzymatic signatures to separate true cancer driver mutations from passenger hotspots.</p>
-        </div>
-        <ul class="card-list"><li>Background mutability models calculate baseline mutation rates from local nucleotide context to identify positively selected drivers.</li><li>Maps distinct mutational footprints left by endogenous enzymes such as APOBEC and DNA polymerase eta across tumor types.</li></ul>
-        <div class="paper-list"><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1093/bioinformatics/btq374" target="_blank" rel="noopener noreferrer">doi:10.1093/bioinformatics/btq374</a>
+  </li></ul>
+      </section><section class="area-section" id="cancer-genomics" data-filter-group="research" data-filter-tags="cancer-genomics">
+        <p class="kicker">Cancer Genomics</p>
+        <h2>Cancer Genomics &amp; Variant Interpretation</h2>
+        <p class="area-summary">Modeling local DNA sequence context and endogenous enzymatic signatures to separate true cancer driver mutations from passenger hotspots.</p>
+        <ul class="item-bullets"><li>Background mutability models calculate baseline mutation rates from local nucleotide context to identify positively selected drivers.</li><li>Maps distinct mutational footprints left by endogenous enzymes such as APOBEC and DNA polymerase eta across tumor types.</li></ul>
+        <ul class="paper-list"><li class="paper-row">
     <h3 class="paper-title">Finding driver mutations in cancer: Elucidating the role of background mutational processes</h3>
-    <p class="paper-meta">Brown, Li, Goncearenco, Panchenko (2019). <span class="paper-venue">PLOS Computational Biology</span>.</p>
+    <p class="paper-authors">Brown, Li, Goncearenco, Panchenko (2019). <span class="paper-venue">PLOS Computational Biology</span>.</p>
     <p class="paper-takeaway">Demonstrates that accounting for background mutational rates improves separation of cancer drivers from recurrent passenger variants.</p>
-    <a class="doi-link" href="https://doi.org/10.1371/journal.pcbi.1006981" target="_blank" rel="noopener noreferrer">DOI: 10.1371/journal.pcbi.1006981 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1371/journal.pcbi.1006981" target="_blank" rel="noopener noreferrer">doi:10.1371/journal.pcbi.1006981</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">DNA polymerase eta mutational signatures are found in a variety of different types of cancer</h3>
-    <p class="paper-meta">Rogozin, Goncearenco, Lada, De, Yurchenko, Nudelman, Panchenko, Cooper, Pavlov (2018). <span class="paper-venue">Cell Cycle</span>.</p>
+    <p class="paper-authors">Rogozin, Goncearenco, Lada, De, Yurchenko, Nudelman, Panchenko, Cooper, Pavlov (2018). <span class="paper-venue">Cell Cycle</span>.</p>
     <p class="paper-takeaway">Maps characteristic DNA polymerase eta mutational signatures across multiple human cancer types.</p>
-    <a class="doi-link" href="https://doi.org/10.1080/15384101.2017.1404208" target="_blank" rel="noopener noreferrer">DOI: 10.1080/15384101.2017.1404208 &rarr;</a>
-  </article><article class="paper-item">
+    <a class="doi-link" href="https://doi.org/10.1080/15384101.2017.1404208" target="_blank" rel="noopener noreferrer">doi:10.1080/15384101.2017.1404208</a>
+  </li><li class="paper-row">
     <h3 class="paper-title">Exploring background mutational processes to decipher cancer genetic heterogeneity</h3>
-    <p class="paper-meta">Goncearenco, Rager, Li, Sang, Rogozin, Panchenko (2017). <span class="paper-venue">Nucleic Acids Research</span>.</p>
+    <p class="paper-authors">Goncearenco, Rager, Li, Sang, Rogozin, Panchenko (2017). <span class="paper-venue">Nucleic Acids Research</span>.</p>
     <p class="paper-takeaway">Introduces MutaGene for analyzing mutational profiles, APOBEC and other signatures, and somatic mutability across cancers.</p>
-    <a class="doi-link" href="https://doi.org/10.1093/nar/gkx367" target="_blank" rel="noopener noreferrer">DOI: 10.1093/nar/gkx367 &rarr;</a>
-  </article></div>
+    <a class="doi-link" href="https://doi.org/10.1093/nar/gkx367" target="_blank" rel="noopener noreferrer">doi:10.1093/nar/gkx367</a>
+  </li></ul>
       </section>
     </div>
   
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Alexander Goncearenco (Alex Goncearenco)</div>
+      <div>Alexander Goncearenco</div>
       <div class="footer-links">
         <a href="https://scholar.google.com/citations?user=vV8K1YgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a><a href="https://github.com/neksa" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/alexander-goncearenco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco" target="_blank" rel="noopener noreferrer">ORCID</a>
         <a href="../rss.xml">RSS</a>

@@ -126,7 +126,7 @@ function pageShell({
   <link rel="alternate" type="application/rss+xml" title="${escapeHtml(profile.shortName)} Writing" href="${prefix}rss.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${prefix}assets/styles.css">
   <script>
     (function () {
@@ -142,10 +142,7 @@ function pageShell({
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="${prefix}">
-        <span class="brand-mark" aria-hidden="true">AG</span>
-        <span>${escapeHtml(profile.shortName)}</span>
-      </a>
+      <a class="brand" href="${prefix}">${escapeHtml(profile.shortName)}</a>
       <div class="nav-group">
         <nav class="site-nav" aria-label="Primary">
           ${navHtml}
@@ -159,7 +156,7 @@ function pageShell({
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>${escapeHtml(profile.fullName)} (${escapeHtml(profile.shortName)})</div>
+      <div>${escapeHtml(profile.fullName)}</div>
       <div class="footer-links">
         ${footerLinks}
         <a href="${prefix}rss.xml">RSS</a>
@@ -171,165 +168,152 @@ function pageShell({
 </html>`;
 }
 
-function renderPaperCard(paper) {
+function renderPaperRow(paper) {
   const doiUrl = `https://doi.org/${paper.doi}`;
-  return `<article class="paper-item">
+  return `<li class="paper-row">
     <h3 class="paper-title">${escapeHtml(paper.title)}</h3>
-    <p class="paper-meta">${escapeHtml(paper.authors)} (${paper.year}). <span class="paper-venue">${escapeHtml(paper.venue)}</span>.</p>
+    <p class="paper-authors">${escapeHtml(paper.authors)} (${paper.year}). <span class="paper-venue">${escapeHtml(paper.venue)}</span>.</p>
     <p class="paper-takeaway">${escapeHtml(paper.takeaway)}</p>
-    <a class="doi-link" href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener noreferrer">DOI: ${escapeHtml(paper.doi)} &rarr;</a>
-  </article>`;
+    <a class="doi-link" href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener noreferrer">doi:${escapeHtml(paper.doi)}</a>
+  </li>`;
 }
 
-function renderEssayCard(post, prefix) {
+function renderPostRow(post, prefix) {
   const tagsAttr = [post.category, ...post.tags].join("|");
-  const tagsHtml = post.tags
-    .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-    .join("");
-  return `<article class="card" data-filter-group="writing" data-filter-tags="${escapeHtml(tagsAttr)}">
-    <div class="card-meta">
-      <span class="badge">${escapeHtml(post.category)}</span>
-      <span class="meta-date">${escapeHtml(formatDate(post.date))} &middot; ${post.readingMinutes} min read</span>
+  return `<li class="post-row" data-filter-group="writing" data-filter-tags="${escapeHtml(tagsAttr)}">
+    <time class="post-date" datetime="${escapeHtml(post.date)}">${escapeHtml(formatDate(post.date))}</time>
+    <div>
+      <h3 class="item-title">
+        <a href="${prefix}writing/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a>
+        <span class="post-cat">${escapeHtml(post.category)}</span>
+      </h3>
+      <p class="item-desc">${escapeHtml(post.summary)}</p>
     </div>
-    <h3><a href="${prefix}writing/${escapeHtml(post.slug)}/">${escapeHtml(post.title)}</a></h3>
-    <p>${escapeHtml(post.summary)}</p>
-    <div class="tag-row">${tagsHtml}</div>
-  </article>`;
+  </li>`;
 }
 
-function renderProjectCard(project) {
-  const badgeClass = project.category === "Mini-Game" ? "badge badge-amber" : "badge";
-  const linksHtml = project.links
-    .map((l) => {
-      const cls = l.primary ? "project-link is-primary" : "project-link";
-      return `<a class="${cls}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`;
-    })
-    .join("");
-  const highlightsHtml = project.highlights
-    .map((h) => `<li>${escapeHtml(h)}</li>`)
-    .join("");
-  const tagsHtml = project.tags
-    .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-    .join("");
+function renderProjectRow(project, compact = false) {
   const filterTokens = [project.category, ...project.tags].join("|");
+  const linksHtml =
+    project.links && project.links.length > 0
+      ? `<div class="item-links">${project.links
+          .map(
+            (l) =>
+              `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} &rarr;</a>`
+          )
+          .join("")}</div>`
+      : "";
 
-  return `<article class="card" data-filter-group="projects" data-filter-tags="${escapeHtml(filterTokens)}">
-    <div class="card-meta">
-      <span class="${badgeClass}">${escapeHtml(project.category)}</span>
-      <span class="meta-date">${escapeHtml(project.status)}</span>
+  const bulletsHtml =
+    !compact && project.highlights && project.highlights.length > 0
+      ? `<ul class="item-bullets">${project.highlights
+          .map((h) => `<li>${escapeHtml(h)}</li>`)
+          .join("")}</ul>`
+      : "";
+
+  return `<li class="ruled-item" data-filter-group="projects" data-filter-tags="${escapeHtml(filterTokens)}">
+    <div class="item-top">
+      <h3 class="item-title">${escapeHtml(project.name)}</h3>
+      <span class="item-meta">${escapeHtml(project.category)} &middot; ${escapeHtml(project.status)}</span>
     </div>
-    <h3>${escapeHtml(project.name)}</h3>
-    <p>${escapeHtml(project.description)}</p>
-    <ul class="card-list">${highlightsHtml}</ul>
-    <div class="project-links">${linksHtml}</div>
-    <div class="tag-row">${tagsHtml}</div>
-  </article>`;
+    <p class="item-desc">${escapeHtml(compact ? project.tagline : project.description)}</p>
+    ${bulletsHtml}
+    ${linksHtml}
+  </li>`;
 }
 
 function buildHomePage(profile, research, posts, projectsData) {
   const bioHtml = profile.bio.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
-  const themesHtml = profile.focusThemes
-    .map((t) => `<span class="theme-pill">${escapeHtml(t)}</span>`)
+
+  const linksHtml = profile.links
+    .map(
+      (l) =>
+        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}<span class="link-hint">(${escapeHtml(l.handle)})</span></a>`
+    )
     .join("");
 
-  const affilsHtml = profile.affiliations
+  const expRows = profile.affiliations
     .map(
-      (a) => `<li>
-        <div class="affil-org">${escapeHtml(a.org)}</div>
-        <div class="affil-role">${escapeHtml(a.role)}</div>
-        <div class="affil-focus">${escapeHtml(a.focus)}</div>
+      (a) => `<li class="exp-row">
+        <div class="exp-sector">${escapeHtml(a.sector)}</div>
+        <div>
+          <div class="exp-org">${escapeHtml(a.org)} <span class="exp-role">&middot; ${escapeHtml(a.role)}</span></div>
+          <p class="exp-focus">${escapeHtml(a.focus)}</p>
+        </div>
       </li>`
     )
     .join("");
 
-  const extLinksHtml = profile.links
-    .map(
-      (l) => `<a class="ext-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
-        ${escapeHtml(l.label)}
-        <span>${escapeHtml(l.handle)}</span>
-      </a>`
-    )
-    .join("");
-
-  const researchCards = research.areas
+  const researchRows = research.areas
     .map((area) => {
-      const topPaper = area.papers[0];
-      return `<article class="card">
-        <div class="card-meta">
-          <span class="badge">${escapeHtml(area.tag)}</span>
-          <span class="meta-date">${area.papers.length} selected papers</span>
+      const top = area.papers[0];
+      return `<li class="ruled-item">
+        <div class="item-top">
+          <h3 class="item-title"><a href="./research/#${escapeHtml(area.id)}">${escapeHtml(area.name)}</a></h3>
+          <span class="item-meta">${area.papers.length} papers</span>
         </div>
-        <h3><a href="./research/#${escapeHtml(area.id)}">${escapeHtml(area.name)}</a></h3>
-        <p>${escapeHtml(area.summary)}</p>
-        <div class="paper-item">
-          <div class="paper-meta">Highlight (${topPaper.year}, ${escapeHtml(topPaper.venue)})</div>
-          <div class="paper-takeaway">${escapeHtml(topPaper.title)}</div>
-          <a class="doi-link" href="https://doi.org/${escapeHtml(topPaper.doi)}" target="_blank" rel="noopener noreferrer">DOI: ${escapeHtml(topPaper.doi)} &rarr;</a>
-        </div>
-      </article>`;
+        <p class="item-desc">${escapeHtml(area.summary)}</p>
+        <p class="item-note">Representative paper: ${escapeHtml(top.title)} (${escapeHtml(top.venue)}, ${top.year}) &middot; <a class="doi-link" href="https://doi.org/${escapeHtml(top.doi)}" target="_blank" rel="noopener noreferrer">doi:${escapeHtml(top.doi)}</a></p>
+      </li>`;
     })
     .join("");
 
-  const essaysGrid = posts.map((post) => renderEssayCard(post, "./")).join("");
-  const featuredProjects = projectsData.projects
-    .slice(0, 4)
-    .map((p) => renderProjectCard(p))
+  const postRows = posts.map((post) => renderPostRow(post, "./")).join("");
+
+  const featuredIds = [
+    "domario",
+    "cofold-review",
+    "reproducible-research-guidelines",
+    "openfda-faers",
+    "pseudo-optical-nn"
+  ];
+  const featuredProjects = featuredIds
+    .map((id) => projectsData.projects.find((p) => p.id === id))
+    .filter(Boolean)
+    .map((p) => renderProjectRow(p, true))
     .join("");
 
   const bodyHtml = `
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">${escapeHtml(profile.title)}</p>
-          <h1>${escapeHtml(profile.fullName)}</h1>
-          <p class="hero-subtitle">${escapeHtml(profile.tagline)}</p>
-          <div class="hero-bio">${bioHtml}</div>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="./research/">Explore research</a>
-            <a class="btn" href="./writing/">Read essays</a>
-            <a class="btn" href="./projects/">Projects &amp; games</a>
-          </div>
-          <div class="themes-strip" aria-label="Core topics">
-            ${themesHtml}
-          </div>
-        </div>
-        <aside class="profile-card" aria-label="Affiliations and links">
-          <h2>Background &amp; Affiliations</h2>
-          <ul class="affiliation-list">${affilsHtml}</ul>
-          <div class="external-links">${extLinksHtml}</div>
-        </aside>
-      </div>
-    </section>
+    <div class="container">
+      <section class="hero">
+        <p class="kicker">${escapeHtml(profile.kicker)}</p>
+        <h1>${escapeHtml(profile.fullName)}</h1>
+        <p class="hero-lead">${escapeHtml(profile.tagline)}</p>
+        <div class="hero-bio">${bioHtml}</div>
+        <div class="inline-links">${linksHtml}</div>
+      </section>
 
-    <section class="section">
-      <div class="container">
+      <section class="section">
         <div class="section-head">
-          <h2>Research highlights by area</h2>
-          <a class="section-link" href="./research/">All areas &amp; papers &rarr;</a>
+          <h2>Background</h2>
         </div>
-        <div class="grid-2">${researchCards}</div>
-      </div>
-    </section>
+        <ul class="exp-list">${expRows}</ul>
+      </section>
 
-    <section class="section">
-      <div class="container">
+      <section class="section">
         <div class="section-head">
-          <h2>Writing &amp; technical opinions</h2>
-          <a class="section-link" href="./writing/">Filter by topic &rarr;</a>
+          <h2>Research highlights</h2>
+          <a class="section-more" href="./research/">All areas &amp; papers &rarr;</a>
         </div>
-        <div class="grid-2">${essaysGrid}</div>
-      </div>
-    </section>
+        <ul class="ruled-list">${researchRows}</ul>
+      </section>
 
-    <section class="section">
-      <div class="container">
+      <section class="section">
         <div class="section-head">
-          <h2>Personal projects, games &amp; resources</h2>
-          <a class="section-link" href="./projects/">All ${projectsData.projects.length} projects &rarr;</a>
+          <h2>Writing</h2>
+          <a class="section-more" href="./writing/">Filter by topic &rarr;</a>
         </div>
-        <div class="grid-2">${featuredProjects}</div>
-      </div>
-    </section>
+        <ul class="ruled-list">${postRows}</ul>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Selected projects &amp; earlier work</h2>
+          <a class="section-more" href="./projects/">All ${projectsData.projects.length} projects &rarr;</a>
+        </div>
+        <ul class="ruled-list">${featuredProjects}</ul>
+      </section>
+    </div>
   `;
 
   return pageShell({
@@ -344,7 +328,7 @@ function buildHomePage(profile, research, posts, projectsData) {
 
 function buildResearchPage(profile, research) {
   const filterBtns = [
-    `<button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All areas (${research.areas.length})</button>`,
+    `<button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (${research.areas.length})</button>`,
     ...research.areas.map(
       (a) =>
         `<button type="button" class="filter-btn" data-filter="${escapeHtml(a.id)}" aria-pressed="false">${escapeHtml(a.tag)}</button>`
@@ -354,15 +338,13 @@ function buildResearchPage(profile, research) {
   const areaBlocks = research.areas
     .map((area) => {
       const bullets = area.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
-      const papers = area.papers.map(renderPaperCard).join("");
-      return `<section class="area-block" id="${escapeHtml(area.id)}" data-filter-group="research" data-filter-tags="${escapeHtml(area.id)}">
-        <div class="area-header">
-          <div><span class="badge">${escapeHtml(area.tag)}</span></div>
-          <h2>${escapeHtml(area.name)}</h2>
-          <p>${escapeHtml(area.summary)}</p>
-        </div>
-        <ul class="card-list">${bullets}</ul>
-        <div class="paper-list">${papers}</div>
+      const papers = area.papers.map(renderPaperRow).join("");
+      return `<section class="area-section" id="${escapeHtml(area.id)}" data-filter-group="research" data-filter-tags="${escapeHtml(area.id)}">
+        <p class="kicker">${escapeHtml(area.tag)}</p>
+        <h2>${escapeHtml(area.name)}</h2>
+        <p class="area-summary">${escapeHtml(area.summary)}</p>
+        <ul class="item-bullets">${bullets}</ul>
+        <ul class="paper-list">${papers}</ul>
       </section>`;
     })
     .join("");
@@ -372,12 +354,12 @@ function buildResearchPage(profile, research) {
   const bodyHtml = `
     <div class="container">
       <header class="page-intro">
-        <p class="eyebrow">Research profile</p>
+        <p class="kicker">Research profile</p>
         <h1>Research highlights by area</h1>
         <p>${escapeHtml(research.intro)}</p>
         ${
           scholarLink
-            ? `<div class="hero-actions"><a class="btn" href="${escapeHtml(scholarLink.url)}" target="_blank" rel="noopener noreferrer">Full publication list on Google Scholar &rarr;</a></div>`
+            ? `<p class="page-intro-link"><a href="${escapeHtml(scholarLink.url)}" target="_blank" rel="noopener noreferrer">Complete publication list on Google Scholar &rarr;</a></p>`
             : ""
         }
       </header>
@@ -408,25 +390,25 @@ function buildWritingIndexPage(profile, posts) {
     )
   ].join("");
 
-  const cards = posts.map((post) => renderEssayCard(post, "../")).join("");
+  const rows = posts.map((post) => renderPostRow(post, "../")).join("");
 
   const bodyHtml = `
     <div class="container">
       <header class="page-intro">
-        <p class="eyebrow">Writing &amp; opinions</p>
-        <h1>Notes on biomolecular AI, data integrity, and research systems</h1>
-        <p>Essays on agentic research architectures, reproducibility, genomic privacy, out-of-distribution evaluation, assay contextualization, and scaling bottlenecks.</p>
+        <p class="kicker">Writing &amp; technical notes</p>
+        <h1>Opinions on biomolecular AI, data integrity, and research systems</h1>
+        <p>Notes on agentic research architectures, reproducibility, genomic privacy, out-of-distribution evaluation, assay contextualization, and scaling bottlenecks.</p>
       </header>
       <div class="filter-bar" data-filter-bar="writing" role="group" aria-label="Filter essays by category">
         ${filterBtns}
       </div>
-      <div class="grid-2">${cards}</div>
+      <ul class="ruled-list">${rows}</ul>
     </div>
   `;
 
   return pageShell({
     title: "Writing",
-    description: "Essays and technical opinions by Alex Goncearenco on biomolecular AI, reproducibility, privacy, and drug discovery.",
+    description: "Technical notes and opinions by Alex Goncearenco on biomolecular AI, reproducibility, privacy, and drug discovery.",
     activeNav: "writing",
     depth: 1,
     profile,
@@ -440,22 +422,15 @@ function buildEssayPage(profile, post, index, posts) {
     .map((h) => `<li><a href="#${escapeHtml(h.id)}">${escapeHtml(h.text)}</a></li>`)
     .join("");
 
-  const tagsHtml = post.tags
-    .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-    .join("");
-
   const diagramHtml = post.diagram ? renderDiagram(post.diagram) : "";
   const prevPost = index < posts.length - 1 ? posts[index + 1] : null;
   const nextPost = index > 0 ? posts[index - 1] : null;
 
   const bodyHtml = `
-    <div class="container article-layout">
+    <div class="container-wide article-layout">
       <article class="prose">
         <header class="article-header">
-          <div class="card-meta">
-            <span class="badge">${escapeHtml(post.category)}</span>
-            <a class="meta-date" href="../">&larr; All writing</a>
-          </div>
+          <a class="article-back" href="../">&larr; Writing</a>
           <h1>${escapeHtml(post.title)}</h1>
           <p class="article-summary">${escapeHtml(post.summary)}</p>
           <div class="article-meta">
@@ -463,9 +438,10 @@ function buildEssayPage(profile, post, index, posts) {
             <span>&middot;</span>
             <time datetime="${escapeHtml(post.date)}">${escapeHtml(formatDate(post.date))}</time>
             <span>&middot;</span>
+            <span>${escapeHtml(post.category)}</span>
+            <span>&middot;</span>
             <span>${post.readingMinutes} min read</span>
           </div>
-          <div class="tag-row" style="margin-top:0.85rem;">${tagsHtml}</div>
         </header>
         ${diagramHtml}
         ${post.html}
@@ -473,7 +449,7 @@ function buildEssayPage(profile, post, index, posts) {
           <div>${
             prevPost
               ? `<a href="../${escapeHtml(prevPost.slug)}/">&larr; ${escapeHtml(prevPost.title)}</a>`
-              : `<a href="../">&larr; Back to all writing</a>`
+              : `<a href="../">&larr; All writing</a>`
           }</div>
           <div>${
             nextPost
@@ -509,25 +485,25 @@ function buildProjectsPage(profile, projectsData) {
     )
   ].join("");
 
-  const cards = projectsData.projects.map(renderProjectCard).join("");
+  const rows = projectsData.projects.map((p) => renderProjectRow(p, false)).join("");
 
   const bodyHtml = `
     <div class="container">
       <header class="page-intro">
-        <p class="eyebrow">Personal projects</p>
-        <h1>Mini-games, educational resources, and open tools</h1>
+        <p class="kicker">Projects &amp; tools</p>
+        <h1>Software, educational resources, mini-games, and earlier work</h1>
         <p>${escapeHtml(projectsData.intro)}</p>
       </header>
       <div class="filter-bar" data-filter-bar="projects" role="group" aria-label="Filter projects by category">
         ${filterBtns}
       </div>
-      <div class="grid-2">${cards}</div>
+      <ul class="ruled-list">${rows}</ul>
     </div>
   `;
 
   return pageShell({
     title: "Projects",
-    description: "Personal projects, interactive protein mini-games, educational reviews, and open pipelines by Alex Goncearenco.",
+    description: "Open-source bioinformatics tools, reproducible pipelines, educational reviews, mini-games, and earlier student projects by Alex Goncearenco.",
     activeNav: "projects",
     depth: 1,
     profile,
@@ -539,13 +515,10 @@ function build404Page(profile) {
   const bodyHtml = `
     <div class="container">
       <header class="page-intro">
-        <p class="eyebrow">404</p>
+        <p class="kicker">404</p>
         <h1>Page not found</h1>
         <p>The page you requested does not exist at this address.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="./">Return to overview</a>
-          <a class="btn" href="./writing/">Browse writing</a>
-        </div>
+        <p class="page-intro-link"><a href="./">Return to overview &rarr;</a></p>
       </header>
     </div>
   `;
@@ -588,8 +561,8 @@ ${items}
 }
 
 const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#135d66"/>
-  <text x="32" y="41" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700" fill="#ffffff">AG</text>
+  <rect width="64" height="64" rx="12" fill="#185a63"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="600" fill="#fcfbf9">AG</text>
 </svg>
 `;
 
@@ -608,14 +581,12 @@ export function build() {
   const projectsData = readJson(path.join(CONTENT_DIR, "projects.json"));
   const posts = loadPosts();
 
-  // Copy static assets
   for (const file of fs.readdirSync(ASSETS_DIR)) {
     fs.copyFileSync(path.join(ASSETS_DIR, file), path.join(DIST_DIR, "assets", file));
   }
   writeOut("favicon.svg", FAVICON_SVG);
   writeOut(".nojekyll", "");
 
-  // Build pages
   writeOut("index.html", buildHomePage(profile, research, posts, projectsData));
   writeOut("research/index.html", buildResearchPage(profile, research));
   writeOut("writing/index.html", buildWritingIndexPage(profile, posts));

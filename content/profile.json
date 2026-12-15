@@ -3,35 +3,39 @@
   "shortName": "Alex Goncearenco",
   "handle": "neksa",
   "siteUrl": "https://neksa.github.io",
-  "title": "Computational Biologist & AI Scientist",
-  "tagline": "Bridging physical protein modeling and large-scale data science, from protein evolution to disease variants and induced-proximity drug design.",
+  "kicker": "Computational Biology · Biomolecular AI · Drug Discovery",
+  "title": "Principal Scientist & Computational Biologist",
+  "tagline": "Bridging physical protein modeling and large-scale data science across industry, government research, and academia.",
   "bio": [
-    "My work connects physical protein modeling with large-scale machine learning and data science.",
-    "Across academia and biotech, I study how proteins evolved, how thermodynamic allostery and mutations alter function, and how deep learning designs new therapeutics.",
-    "I build open-source bioinformatics tools, leakage-free benchmarks, and reproducible research systems for drug discovery."
+    "My work connects physical protein modeling with large-scale machine learning, moving from how proteins evolved and function to predicting disease mutations and engineering new drugs.",
+    "Across leadership and senior individual-contributor roles in biotech, federal research at the NIH, and academic biophysics, I build computational methods, leakage-free benchmarks, and open tools used by the research community.",
+    "This site collects selected research highlights, technical notes on biomolecular AI and reproducible research systems, and personal projects."
   ],
   "affiliations": [
     {
+      "sector": "Industry",
       "org": "VantAI / Proxima",
       "role": "Principal Scientist",
       "focus": "Generative deep learning for molecular glues, bifunctional degraders, induced proximity, and leakage-free benchmarks (PINDER)."
     },
     {
-      "org": "NCBI & NHGRI / NIH",
+      "sector": "Government",
+      "org": "NCBI & NHGRI / National Institutes of Health (NIH)",
       "role": "Computational Biology Researcher",
-      "focus": "MutaGene, MutaBind, MutaBind2, MethylToSNP, cancer mutational signatures, and microsecond nucleosome dynamics."
+      "focus": "Cancer mutational processes (MutaGene), protein interface variant effects (MutaBind, MutaBind2), epigenetic SNP detection (MethylToSNP), and nucleosome dynamics."
     },
     {
+      "sector": "Academia",
       "org": "University of Bergen",
       "role": "Computational Biology Unit & Department of Informatics",
-      "focus": "Elementary functional loops, thermodynamic allostery (SPACER), and primordial phosphate-binding motifs."
+      "focus": "Protein evolution, elementary functional loops, thermodynamic allostery (SPACER), and primordial phosphate-binding motifs."
     }
   ],
   "links": [
     {
       "label": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=vV8K1YgAAAAJ",
-      "handle": "Publications & citations"
+      "handle": "Publications"
     },
     {
       "label": "GitHub",
@@ -41,20 +45,12 @@
     {
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/alexander-goncearenco",
-      "handle": "alexander-goncearenco"
+      "handle": "Profile"
     },
     {
       "label": "ORCID",
       "url": "https://orcid.org/orcid-search/search?searchQuery=Alexander%20Goncearenco",
-      "handle": "Researcher record"
+      "handle": "Record"
     }
-  ],
-  "focusThemes": [
-    "Induced proximity & molecular glues",
-    "Leakage-resistant benchmarks (PINDER)",
-    "Thermodynamic allostery & protein evolution",
-    "Cancer mutational signatures & variant effects",
-    "Agentic research & verifiable pipelines",
-    "Genomic privacy, assays & scaling limits"
   ]
 }
